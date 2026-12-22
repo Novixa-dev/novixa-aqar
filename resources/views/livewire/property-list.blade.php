@@ -177,7 +177,7 @@
                 <div class="bg-white dark:bg-gray-800/90 rounded-2xl shadow-sm hover:shadow-2xl hover:border-blue-500/50 transition-all duration-300 border border-gray-100 dark:border-gray-700/80 overflow-hidden flex flex-col justify-between group">
                     <div>
                         <!-- Property Image with Badges -->
-                        <div class="relative h-56 w-full overflow-hidden bg-gray-100 dark:bg-gray-900">
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-900">
                             <a href="{{ route('property.detail', $property->id) }}">
                                 <img src="{{ $property->image_url }}"
                                     alt="{{ $property->title }}"
@@ -235,7 +235,7 @@
                                 </div>
                                 <div>
                                     <span class="block text-gray-400 text-[10px]">{{ app()->getLocale() === 'ar' ? 'المساحة' : 'Area' }}</span>
-                                    <span class="font-bold inline-flex items-center gap-1"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 4.5H4.5M9 4.5L3.75 9.75M15 9V4.5M15 4.5h4.5M15 4.5l5.25 5.25M9 15v4.5M9 19.5H4.5M9 19.5l-5.25-5.25M15 15v4.5M15 19.5h4.5M15 19.5l5.25-5.25" /></svg> {{ $property->area_sqft ?? 150 }} م²</span>
+                                    <span class="font-bold inline-flex items-center gap-1"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 4.5H4.5M9 4.5L3.75 9.75M15 9V4.5M15 4.5h4.5M15 4.5l5.25 5.25M9 15v4.5M9 19.5H4.5M9 19.5l-5.25-5.25M15 15v4.5M15 19.5h4.5M15 19.5l5.25-5.25" /></svg> {{ $property->area_sqft ?? 150 }} {{ app()->getLocale() === 'ar' ? 'م²' : 'm²' }}</span>
                                 </div>
                             </div>
                         </div>

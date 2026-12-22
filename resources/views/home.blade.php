@@ -153,12 +153,12 @@
                                     {{ $property->formatted_price }}
                                 </div>
                             </div>
-                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            <h3 dir="auto" class="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                                 <a href="{{ route('property.detail', $property->id) }}">
                                     {{ $property->title }}
                                 </a>
                             </h3>
-                            <p class="text-gray-500 dark:text-gray-400 text-sm mb-4 line-clamp-2 leading-relaxed">
+                            <p dir="auto" class="text-gray-500 dark:text-gray-400 text-sm mb-4 line-clamp-2 leading-relaxed">
                                 {{ $property->description }}
                             </p>
                         </div>
