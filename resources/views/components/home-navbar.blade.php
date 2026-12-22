@@ -29,7 +29,7 @@
                     <span class="text-base sm:text-xl font-extrabold tracking-tight text-gray-900 dark:text-white whitespace-nowrap truncate">
                         {{ $brand->name() }}
                     </span>
-                    <span class="text-[11px] font-medium text-blue-600 dark:text-blue-400 whitespace-nowrap truncate">
+                    <span class="hidden sm:block text-[11px] font-medium text-blue-600 dark:text-blue-400 whitespace-nowrap truncate">
                         {{ $brand->tagline() }}
                     </span>
                 </div>
