@@ -1,4 +1,4 @@
-<footer class="bg-gray-900 text-gray-300 pt-16 pb-8 border-t border-gray-800">
+<footer class="bg-slate-950 text-slate-300 pt-16 pb-8 border-t border-slate-800/80">
     <div class="container mx-auto px-4 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             <!-- Col 1: Brand & Bio -->

@@ -22,6 +22,24 @@ class MenuService
             ->addClass('flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-6')
             ->addItemClass('block py-2 px-3 lg:p-0 text-sm font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 rounded-lg lg:rounded-none transition-colors');
 
+        if ($menuItems->isEmpty()) {
+            $defaults = [
+                ['url' => '/', 'label' => __('Home')],
+                ['url' => route('property.list'), 'label' => __('Properties')],
+                ['url' => route('services'), 'label' => __('Services')],
+                ['url' => route('calculators'), 'label' => __('Calculators')],
+                ['url' => route('news'), 'label' => __('News')],
+                ['url' => route('about'), 'label' => __('About Us')],
+                ['url' => route('contact'), 'label' => __('Contact Us')],
+            ];
+
+            foreach ($defaults as $item) {
+                $menu->add(Link::to($item['url'], $item['label']));
+            }
+
+            return $menu;
+        }
+
         $this->createMenuItems($menuItems)->each(function ($item) use ($menu) {
             $menu->add($item);
         });
