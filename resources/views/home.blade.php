@@ -13,78 +13,88 @@
 @section('content')
 <div class="container mx-auto px-4 lg:px-8 py-8">
     <!-- Hero Banner & Smart Search -->
-    <div class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 rounded-3xl p-8 lg:p-14 text-white shadow-2xl mb-12 relative overflow-hidden">
-        <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="max-w-4xl lg:max-w-5xl mx-auto text-center relative z-10">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-blue-200 text-xs font-semibold uppercase tracking-wider mb-6 border border-white/10">
+    <div class="relative overflow-hidden rounded-3xl bg-slate-900 text-white shadow-xl mb-12 border border-slate-800/80">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-950 via-slate-900 to-indigo-950 opacity-95"></div>
+        <div class="absolute -top-24 -end-24 w-96 h-96 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -start-24 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-6 py-12 sm:px-10 sm:py-16 lg:py-20 text-center">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/15 text-blue-200 text-xs font-semibold tracking-wide mb-5 border border-blue-400/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 {{ app()->getLocale() === 'ar' ? 'الجيل القادم من المنصات العقارية' : 'Next Generation Real Estate Platform' }}
             </span>
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-6">
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-5">
                 {{ __('Find Your Dream Property in Yemen & Beyond') }}
             </h1>
-            <p class="text-base sm:text-lg text-blue-100/90 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+            <p class="text-base sm:text-lg text-slate-300 mb-9 max-w-2xl mx-auto font-normal leading-relaxed">
                 {{ __('Explore a wide range of residential and commercial properties with :brand.', ['brand' => $brand->name()]) }}
             </p>
 
-            <!-- Search Form Card -->
-            <form action="{{ route('property.list') }}" method="GET" class="bg-gray-900/90 backdrop-blur-xl p-4 sm:p-6 rounded-3xl shadow-2xl text-white flex flex-col md:flex-row gap-3 border border-gray-700/80 items-center">
+            <!-- Floating Search Card -->
+            <form action="{{ route('property.list') }}" method="GET" class="bg-white dark:bg-gray-900 p-2.5 sm:p-3 rounded-2xl shadow-2xl text-gray-900 dark:text-white flex flex-col md:flex-row gap-2 ring-1 ring-black/5 dark:ring-white/10 items-stretch md:items-center">
                 <!-- Keyword Input -->
-                <div class="flex-1 relative w-full">
-                    <div class="absolute start-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+                <div class="flex-1 relative">
+                    <div class="absolute start-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                     </div>
                     <input type="text" name="search"
                            aria-label="{{ app()->getLocale() === 'ar' ? 'كلمة البحث' : 'Search keywords' }}"
-                           placeholder="{{ app()->getLocale() === 'ar' ? 'ابحث عن عقارات، مناطق، أحياء...' : 'Search properties, areas, neighborhoods...' }}" 
-                           class="w-full ps-11 pe-4 py-3.5 bg-gray-800/90 border border-gray-700/80 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none text-sm text-white placeholder-gray-400 transition-all">
+                           placeholder="{{ app()->getLocale() === 'ar' ? 'ابحث عن عقار، مدينة، أو حي...' : 'Search properties, cities, neighborhoods...' }}"
+                           class="w-full ps-10 pe-4 py-3 bg-gray-50 dark:bg-gray-800 border-0 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all">
                 </div>
-                
-                <!-- Status Select Dropdown -->
-                <div class="relative w-full md:w-48 group">
+
+                <!-- Status Select -->
+                <div class="relative md:w-44 group">
                     <select name="status" aria-label="{{ app()->getLocale() === 'ar' ? 'نوع العرض' : 'Listing type' }}"
-                            style="background-image: none !important; -webkit-appearance: none; -moz-appearance: none; appearance: none;"
-                            class="w-full ps-4 pe-10 py-3.5 bg-gray-800/90 border border-gray-700/80 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none text-sm text-white appearance-none cursor-pointer [background-image:none] transition-all">
-                        <option value="" class="bg-gray-800 text-white py-2">{{ app()->getLocale() === 'ar' ? 'الكل (بيع وإيجار)' : 'All (Sale & Rent)' }}</option>
-                        <option value="for_sale" class="bg-gray-800 text-white py-2">{{ app()->getLocale() === 'ar' ? 'للبيع' : 'For Sale' }}</option>
-                        <option value="for_rent" class="bg-gray-800 text-white py-2">{{ app()->getLocale() === 'ar' ? 'للإيجار' : 'For Rent' }}</option>
+                            class="w-full ps-3.5 pe-9 py-3 bg-gray-50 dark:bg-gray-800 border-0 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm text-gray-900 dark:text-white appearance-none cursor-pointer transition-all">
+                        <option value="">{{ app()->getLocale() === 'ar' ? 'الكل (بيع وإيجار)' : 'All (Sale & Rent)' }}</option>
+                        <option value="for_sale">{{ app()->getLocale() === 'ar' ? 'للبيع' : 'For Sale' }}</option>
+                        <option value="for_rent">{{ app()->getLocale() === 'ar' ? 'للإيجار' : 'For Rent' }}</option>
                     </select>
-                    <div class="absolute end-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 group-hover:text-white transition-colors">
+                    <div class="absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                         </svg>
                     </div>
                 </div>
 
-                <!-- Property Type Select Dropdown -->
-                <div class="relative w-full md:w-56 group">
+                <!-- Property Type Select -->
+                <div class="relative md:w-48 group">
                     <select name="property_type" aria-label="{{ app()->getLocale() === 'ar' ? 'نوع العقار' : 'Property type' }}"
-                            style="background-image: none !important; -webkit-appearance: none; -moz-appearance: none; appearance: none;"
-                            class="w-full ps-4 pe-10 py-3.5 bg-gray-800/90 border border-gray-700/80 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none text-sm text-white appearance-none cursor-pointer [background-image:none] transition-all">
-                        <option value="" class="bg-gray-800 text-white py-2">{{ app()->getLocale() === 'ar' ? 'جميع الأنواع' : 'All Types' }}</option>
-                        <option value="Apartment" class="bg-gray-800 text-white py-2">{{ app()->getLocale() === 'ar' ? 'شقة سكنية' : 'Apartment' }}</option>
-                        <option value="Villa" class="bg-gray-800 text-white py-2">{{ app()->getLocale() === 'ar' ? 'فيلا فاخرة' : 'Villa' }}</option>
-                        <option value="Land" class="bg-gray-800 text-white py-2">{{ app()->getLocale() === 'ar' ? 'أرض سكنية / تجارية' : 'Land / Plot' }}</option>
-                        <option value="Commercial" class="bg-gray-800 text-white py-2">{{ app()->getLocale() === 'ar' ? 'عقار تجاري' : 'Commercial' }}</option>
-                        <option value="Building" class="bg-gray-800 text-white py-2">{{ app()->getLocale() === 'ar' ? 'عمارة استثمارية' : 'Building' }}</option>
+                            class="w-full ps-3.5 pe-9 py-3 bg-gray-50 dark:bg-gray-800 border-0 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm text-gray-900 dark:text-white appearance-none cursor-pointer transition-all">
+                        <option value="">{{ app()->getLocale() === 'ar' ? 'جميع الأنواع' : 'All Types' }}</option>
+                        <option value="Apartment">{{ app()->getLocale() === 'ar' ? 'شقة سكنية' : 'Apartment' }}</option>
+                        <option value="Villa">{{ app()->getLocale() === 'ar' ? 'فيلا فاخرة' : 'Villa' }}</option>
+                        <option value="Land">{{ app()->getLocale() === 'ar' ? 'أرض سكنية / تجارية' : 'Land / Plot' }}</option>
+                        <option value="Commercial">{{ app()->getLocale() === 'ar' ? 'عقار تجاري' : 'Commercial' }}</option>
+                        <option value="Building">{{ app()->getLocale() === 'ar' ? 'عمارة استثمارية' : 'Building' }}</option>
                     </select>
-                    <div class="absolute end-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 group-hover:text-white transition-colors">
+                    <div class="absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                         </svg>
                     </div>
                 </div>
 
                 <!-- Submit Button -->
-                <button type="submit" 
-                        class="w-full md:w-auto px-8 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-2xl shadow-lg hover:shadow-blue-500/30 transition-all flex items-center justify-center gap-2 text-sm shrink-0 active:scale-95">
+                <button type="submit"
+                        class="px-7 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md hover:shadow-blue-600/25 transition-all flex items-center justify-center gap-2 text-sm shrink-0 active:scale-95 cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                     <span>{{ app()->getLocale() === 'ar' ? 'بحث' : 'Search' }}</span>
                 </button>
             </form>
+
+            <!-- Quick Filter Pills -->
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs">
+                <a href="{{ route('property.list', ['property_type' => 'Apartment']) }}" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition-colors">{{ app()->getLocale() === 'ar' ? 'شقق سكنية' : 'Apartments' }}</a>
+                <a href="{{ route('property.list', ['property_type' => 'Villa']) }}" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition-colors">{{ app()->getLocale() === 'ar' ? 'فلل فاخرة' : 'Villas' }}</a>
+                <a href="{{ route('property.list', ['property_type' => 'Land']) }}" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition-colors">{{ app()->getLocale() === 'ar' ? 'أراضي' : 'Land' }}</a>
+                <a href="{{ route('property.list', ['property_type' => 'Commercial']) }}" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition-colors">{{ app()->getLocale() === 'ar' ? 'عقارات تجارية' : 'Commercial' }}</a>
+            </div>
         </div>
     </div>
 
@@ -103,17 +113,19 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @forelse($featuredProperties as $property)
-                <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-sm hover:shadow-2xl hover:border-blue-500/50 transition-all duration-300 border border-gray-100 dark:border-gray-700/80 overflow-hidden flex flex-col group">
-                    <div class="relative h-60 w-full overflow-hidden bg-gray-100 dark:bg-gray-900">
-                        <a href="{{ route('property.detail', $property->id) }}">
+                <div class="bg-white dark:bg-gray-800/90 rounded-2xl shadow-sm hover:shadow-xl hover:border-blue-500/40 transition-all duration-300 border border-gray-200/80 dark:border-gray-700/80 overflow-hidden flex flex-col group">
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-900">
+                        <a href="{{ route('property.detail', $property->id) }}" class="block w-full h-full">
                             <img src="{{ $property->image_url }}"
                                  alt="{{ $property->title }}"
+                                 decoding="async"
                                  {{-- The first card renders above the fold, directly under the hero;
                                       lazy-loading it delays the page's first real content image and
                                       hurts LCP. Only defer the rest. --}}
                                  @if(!$loop->first) loading="lazy" @endif
-                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         </a>
+                        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 via-black/20 to-transparent pointer-events-none"></div>
                         <div class="absolute top-3 start-3 flex gap-1.5 z-10">
                             <span class="px-3 py-1 bg-blue-600 text-white text-xs font-bold rounded-lg shadow-sm">
                                 {{ $property->status === 'for_rent' ? (app()->getLocale() === 'ar' ? 'للإيجار' : 'For Rent') : (app()->getLocale() === 'ar' ? 'للبيع' : 'For Sale') }}

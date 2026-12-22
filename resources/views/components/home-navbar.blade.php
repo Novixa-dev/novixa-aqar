@@ -19,9 +19,9 @@
         };
     @endphp
 @endif
-<header class="sticky top-0 z-40 w-full bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 transition-all duration-200">
+<header class="sticky top-0 z-40 w-full bg-white/85 dark:bg-gray-950/85 backdrop-blur-lg border-b border-gray-200/70 dark:border-gray-800/80 transition-all duration-200">
     <div class="container mx-auto px-4 lg:px-8">
-        <div class="flex items-center justify-between h-20">
+        <div class="flex items-center justify-between h-16 sm:h-[72px]">
             <!-- Brand Logo & Identity -->
             <a href="/" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
                 <img src="{{ asset('images/logo.svg') }}" class="h-9 sm:h-10 w-auto shrink-0 rounded-xl shadow-xs transition-transform group-hover:scale-105" alt="" />
