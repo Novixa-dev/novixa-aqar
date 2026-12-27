@@ -32,7 +32,7 @@
 
 ## Git rules
 
-- Current branch: `feature/aqar-productization`. Confirm branch + commit SHA before trusting any finding or making any change — do not assume.
+- Current branch: `main` (single consolidated branch deploying to `aqar-demo.novixa.dev`). Confirm branch + commit SHA before trusting any finding or making any change — do not assume.
 - **If you use `isolation: "worktree"` for any subagent, you MUST verify the worktree's branch/merge-base against `feature/aqar-productization` before trusting anything it finds.** A prior session lost ~75 minutes of agent time to a worktree that silently checked out `origin/main` (a different, older lineage) instead of this branch — see `docs/AQAR_DECISIONS.md`. Prefer working directly in the real working tree for anything that needs the actual current code.
 - Coherent, scoped commits only — no giant mixed-purpose commits, no vague messages (`fix`, `updates`, `final`). Use `type(scope): description` (e.g. `fix(filament): register EditProfile page in Landlord panel`).
 - Never force-push, never rewrite published history, never commit secrets, never use `--no-verify` unless explicitly instructed.
