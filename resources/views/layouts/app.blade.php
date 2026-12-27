@@ -57,7 +57,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300..900&family=Tajawal:wght@400;500;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Styles -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -74,13 +74,13 @@
             inset-inline-start: 0;
             height: 3px;
             width: 0%;
-            background: linear-gradient(to right, #2563eb, #3b82f6, #60a5fa, #93c5fd);
+            background: linear-gradient(to right, #26201D, #8C7869, #C8A98E);
             z-index: 99999;
             transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
-            box-shadow: 0 0 10px rgba(59, 130, 246, 0.7);
+            box-shadow: 0 0 10px rgba(140, 120, 105, 0.55);
         }
         html[dir="rtl"] #top-progress-bar {
-            background: linear-gradient(to left, #2563eb, #3b82f6, #60a5fa, #93c5fd);
+            background: linear-gradient(to left, #26201D, #8C7869, #C8A98E);
         }
     </style>
     <!-- Theme Initialization Script (Prevent Flash) -->
@@ -103,7 +103,7 @@
         };
     </script>
 </head>
-<body class="font-sans antialiased bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 selection:bg-blue-600 selection:text-white transition-colors duration-200">
+<body class="font-sans antialiased bg-[#FAF8F5] dark:bg-[#141211] text-[#26201D] dark:text-[#F5F2EE] selection:bg-[#26201D] selection:text-white transition-colors duration-200">
     <!-- Top Progress Bar Element -->
     <div id="top-progress-bar"></div>
 
@@ -111,7 +111,7 @@
         @include('googletagmanager::body')
     @endif
 
-    <div class="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
+    <div class="min-h-screen bg-[#FAF8F5] dark:bg-[#141211] flex flex-col">
         @include('components.home-navbar')
 
         <main class="grow">

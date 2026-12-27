@@ -1,14 +1,14 @@
 <div>
     <!-- Hero Banner -->
-    <div class="bg-gradient-to-b from-blue-50 to-gray-50 dark:from-blue-950/40 dark:via-gray-900 dark:to-gray-900 py-12 border-b border-gray-200 dark:border-gray-800">
+    <div class="bg-gradient-to-b from-[#F2ECE4] to-[#FAF8F5] dark:from-[#26201D] dark:via-[#1A1614] dark:to-[#141211] py-12 border-b border-[#EBE6DF] dark:border-[#332A26]">
         <div class="container mx-auto px-4 lg:px-8 text-center max-w-4xl">
-            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4 border border-blue-200 dark:border-blue-700/50 shadow-inner">
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#26201D]/10 dark:bg-[#8C7869]/20 text-[#26201D] dark:text-[#E5DCD0] text-xs font-bold uppercase tracking-wider mb-4 border border-[#8C7869]/25">
                 {{ app()->getLocale() === 'ar' ? 'بوابة العقارات المتميزة في اليمن' : 'Premier Real Estate Portal in Yemen' }}
             </span>
-            <h1 class="text-3xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tight mb-4">
+            <h1 class="text-3xl sm:text-5xl font-black text-[#26201D] dark:text-white tracking-tight mb-4">
                 {{ app()->getLocale() === 'ar' ? 'استكشف أفضل العقارات المتاحة للبيع والإيجار' : 'Explore Properties for Sale & Rent' }}
             </h1>
-            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+            <p class="text-sm sm:text-base text-[#6B5D54] dark:text-[#B5A599] leading-relaxed font-normal">
                 {{ app()->getLocale() === 'ar' ? 'تشكيلة واسعة من الشقق، الفلل، والأراضي في حضرموت وصنعاء وعدن مع فحص قانوني وتثمين دقيق.' : 'A wide selection of verified apartments, villas, and plots in Hadramout, Sanaa, and Aden.' }}
             </p>
         </div>
@@ -17,7 +17,7 @@
     <!-- Main Content & Filters -->
     <div class="container mx-auto px-4 lg:px-8 py-10">
         <!-- Filter Panel -->
-        <div class="mb-10 bg-white/95 dark:bg-gray-900/90 backdrop-blur-xl p-6 rounded-3xl shadow-sm dark:shadow-xl border border-gray-200 dark:border-gray-800">
+        <div class="mb-10 bg-white dark:bg-[#1E1916] backdrop-blur-xl p-6 rounded-3xl shadow-sm dark:shadow-xl border border-[#EBE6DF] dark:border-[#332A26]">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
                 <!-- Search Input -->
                 <div class="relative col-span-1 md:col-span-2">
@@ -147,12 +147,12 @@
             <div class="flex items-center gap-4 flex-wrap">
             @if ($this->active_filters_count > 0)
                 <button type="button" wire:click="saveSearch" wire:loading.attr="disabled"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-[#26201D] hover:bg-[#3A302B] dark:bg-[#8C7869] dark:hover:bg-[#7A6759] transition-colors">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" /></svg>
                     {{ app()->getLocale() === 'ar' ? 'احفظ البحث ونبّهني' : 'Save search & alert me' }}
                 </button>
                 <button type="button" wire:click="resetFilters" wire:loading.attr="disabled"
-                    class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 transition-colors">
+                    class="inline-flex items-center gap-1.5 text-xs font-bold text-[#8C7869] hover:text-[#26201D] dark:text-[#C8B8A8] dark:hover:text-white transition-colors">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
                     {{ app()->getLocale() === 'ar' ? 'مسح الفلاتر (' . $this->active_filters_count . ')' : 'Clear filters (' . $this->active_filters_count . ')' }}
                 </button>
@@ -174,33 +174,33 @@
         <!-- Property Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
             @forelse($properties as $property)
-                <div class="bg-white dark:bg-gray-800/90 rounded-2xl shadow-sm hover:shadow-2xl hover:border-blue-500/50 transition-all duration-300 border border-gray-100 dark:border-gray-700/80 overflow-hidden flex flex-col justify-between group">
+                <div class="property-card-hover bg-white dark:bg-[#1E1916] rounded-3xl shadow-sm border border-[#EBE6DF] dark:border-[#332A26] overflow-hidden flex flex-col justify-between group">
                     <div>
                         <!-- Property Image with Badges -->
-                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-gray-100 dark:bg-gray-900">
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#F2ECE4] dark:bg-[#2A231F]">
                             <a href="{{ route('property.detail', $property->id) }}">
                                 <img src="{{ $property->image_url }}"
                                     alt="{{ $property->title }}"
                                     @if(!$loop->first) loading="lazy" @endif
-                                    class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110">
+                                    class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
                             </a>
                             <div class="absolute top-3 start-3 flex flex-wrap gap-1.5 z-10">
-                                <span class="rounded-lg px-3 py-1 text-xs font-black shadow-md {{ $property->status === 'for_rent' ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white' }}">
+                                <span class="rounded-full px-3 py-1 text-xs font-bold shadow-md {{ $property->status === 'for_rent' ? 'bg-emerald-600 text-white' : 'bg-[#26201D] text-white' }}">
                                     {{ $property->status === 'for_rent' ? (app()->getLocale() === 'ar' ? 'للإيجار' : 'For Rent') : (app()->getLocale() === 'ar' ? 'للبيع' : 'For Sale') }}
                                 </span>
                                 @if($property->is_featured)
-                                    <span class="rounded-lg px-2.5 py-1 text-xs font-bold bg-amber-500 text-gray-900 shadow-md">
+                                    <span class="rounded-full px-2.5 py-1 text-xs font-black bg-amber-400 text-[#1E1916] shadow-md">
                                         {{ app()->getLocale() === 'ar' ? 'مميز' : 'Featured' }}
                                     </span>
                                 @endif
                             </div>
 
                             <div class="absolute bottom-3 start-3 end-3 flex justify-between items-center z-10">
-                                <span class="bg-white/90 dark:bg-gray-900/80 backdrop-blur-md text-gray-700 dark:text-gray-200 text-xs px-2.5 py-1 rounded-md font-medium">
+                                <span class="bg-black/65 backdrop-blur-md text-white text-xs px-2.5 py-1 rounded-full font-medium">
                                     {{ $property->translated_type }}
                                 </span>
-                                <span class="bg-white/90 dark:bg-gray-900/80 backdrop-blur-md text-blue-600 dark:text-blue-400 text-xs px-2.5 py-1 rounded-md font-semibold">
-                                    <svg class="w-4 h-4 inline-block align-[-2px]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg> {{ Str::limit($property->location, 20) }}
+                                <span class="bg-black/65 backdrop-blur-md text-amber-300 text-xs px-2.5 py-1 rounded-full font-semibold">
+                                    <svg class="w-3.5 h-3.5 inline-block align-[-2px]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg> {{ Str::limit($property->location, 20) }}
                                 </span>
                             </div>
                         </div>
@@ -208,34 +208,34 @@
                         <!-- Card Body -->
                         <div class="p-5">
                             <div class="flex items-baseline justify-between mb-2">
-                                <div class="text-xl font-black text-emerald-600 dark:text-emerald-400">
+                                <div class="text-xl font-black text-[#26201D] dark:text-amber-300">
                                     {{ $property->formatted_price }}
                                 </div>
                             </div>
 
-                            <h3 class="text-base font-bold text-gray-900 dark:text-white mb-2 line-clamp-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            <h3 dir="auto" class="text-base font-bold text-[#26201D] dark:text-white mb-2 line-clamp-1 group-hover:text-[#8C7869] dark:group-hover:text-amber-300 transition-colors">
                                 <a href="{{ route('property.detail', $property->id) }}">
                                     {{ $property->title }}
                                 </a>
                             </h3>
 
-                            <p class="text-xs text-gray-500 dark:text-gray-400 mb-4 line-clamp-2 leading-relaxed">
+                            <p dir="auto" class="text-xs text-[#6B5D54] dark:text-[#B5A599] mb-4 line-clamp-2 leading-relaxed">
                                 {{ $property->description }}
                             </p>
 
                             <!-- Specs Pill Row -->
-                            <div class="grid grid-cols-3 gap-2 text-center text-xs text-gray-700 dark:text-gray-300 py-3 border-t border-gray-100 dark:border-gray-700/80 bg-gray-50 dark:bg-gray-900/40 rounded-xl px-2">
+                            <div class="grid grid-cols-3 gap-2 text-center text-xs text-[#4A403A] dark:text-[#D5C9BF] py-3 border border-[#EBE6DF] dark:border-[#332A26] bg-[#FAF8F5] dark:bg-[#26201D]/60 rounded-2xl px-2">
                                 <div>
-                                    <span class="block text-gray-400 text-[10px]">{{ app()->getLocale() === 'ar' ? 'الغرف' : 'Beds' }}</span>
-                                    <span class="font-bold inline-flex items-center gap-1"><svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-5a2 2 0 012-2h14a2 2 0 012 2v5m0 0v2m0-2H3m0 0v2m3.5-10V8a2 2 0 012-2h7a2 2 0 012 2v2" /></svg> {{ $property->bedrooms ?? 1 }}</span>
+                                    <span class="block text-[#8C7869] text-[10px]">{{ app()->getLocale() === 'ar' ? 'الغرف' : 'Beds' }}</span>
+                                    <span class="font-bold inline-flex items-center gap-1"><svg class="w-4 h-4 shrink-0 text-[#8C7869]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-5a2 2 0 012-2h14a2 2 0 012 2v5m0 0v2m0-2H3m0 0v2m3.5-10V8a2 2 0 012-2h7a2 2 0 012 2v2" /></svg> {{ $property->bedrooms ?? 1 }}</span>
                                 </div>
                                 <div>
-                                    <span class="block text-gray-400 text-[10px]">{{ app()->getLocale() === 'ar' ? 'الحمامات' : 'Baths' }}</span>
-                                    <span class="font-bold inline-flex items-center gap-1"><svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16v2a4 4 0 01-4 4H8a4 4 0 01-4-4v-2zm2 0V6a2 2 0 012-2h1.5M6 18l-1 2m13-2l1 2" /></svg> {{ $property->bathrooms ?? 1 }}</span>
+                                    <span class="block text-[#8C7869] text-[10px]">{{ app()->getLocale() === 'ar' ? 'الحمامات' : 'Baths' }}</span>
+                                    <span class="font-bold inline-flex items-center gap-1"><svg class="w-4 h-4 shrink-0 text-[#8C7869]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16v2a4 4 0 01-4 4H8a4 4 0 01-4-4v-2zm2 0V6a2 2 0 012-2h1.5M6 18l-1 2m13-2l1 2" /></svg> {{ $property->bathrooms ?? 1 }}</span>
                                 </div>
                                 <div>
-                                    <span class="block text-gray-400 text-[10px]">{{ app()->getLocale() === 'ar' ? 'المساحة' : 'Area' }}</span>
-                                    <span class="font-bold inline-flex items-center gap-1"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 4.5H4.5M9 4.5L3.75 9.75M15 9V4.5M15 4.5h4.5M15 4.5l5.25 5.25M9 15v4.5M9 19.5H4.5M9 19.5l-5.25-5.25M15 15v4.5M15 19.5h4.5M15 19.5l5.25-5.25" /></svg> {{ $property->area_sqft ?? 150 }} {{ app()->getLocale() === 'ar' ? 'م²' : 'm²' }}</span>
+                                    <span class="block text-[#8C7869] text-[10px]">{{ app()->getLocale() === 'ar' ? 'المساحة' : 'Area' }}</span>
+                                    <span class="font-bold inline-flex items-center gap-1"><svg class="w-4 h-4 text-[#8C7869]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 4.5H4.5M9 4.5L3.75 9.75M15 9V4.5M15 4.5h4.5M15 4.5l5.25 5.25M9 15v4.5M9 19.5H4.5M9 19.5l-5.25-5.25M15 15v4.5M15 19.5h4.5M15 19.5l5.25-5.25" /></svg> {{ $property->area_sqft ?? 150 }} {{ app()->getLocale() === 'ar' ? 'م²' : 'm²' }}</span>
                                 </div>
                             </div>
                         </div>
@@ -244,24 +244,24 @@
                     <!-- Card Footer Action -->
                     <div class="p-5 pt-0">
                         <a href="{{ route('property.detail', $property->id) }}"
-                           class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition-all duration-200 shadow-md hover:shadow-blue-500/25">
+                           class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#26201D] hover:bg-[#3A302B] dark:bg-[#8C7869] dark:hover:bg-[#7A6759] text-white font-bold rounded-xl text-xs transition-all duration-200 shadow-sm hover:shadow">
                             <span>{{ app()->getLocale() === 'ar' ? 'عرض التفاصيل والحجز' : 'View Details & Book' }}</span>
-                            <span class="{{ app()->getLocale() === 'ar' ? 'rotate-180' : '' }}">&rarr;</span>
+                            <span class="{{ app()->getLocale() === 'ar' ? 'rotate-180' : '' }}" aria-hidden="true">&rarr;</span>
                         </a>
                     </div>
                 </div>
             @empty
-                <div class="col-span-full text-center py-20 bg-gray-50 dark:bg-gray-900/50 rounded-3xl border border-dashed border-gray-200 dark:border-gray-800">
-                    <span class="inline-block mb-3 text-gray-300 dark:text-gray-600"><svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819" /></svg></span>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1">
+                <div class="col-span-full text-center py-20 bg-[#F2ECE4]/50 dark:bg-[#1E1916] rounded-3xl border border-dashed border-[#D9D2C9] dark:border-[#332A26]">
+                    <span class="inline-block mb-3 text-[#8C7869]"><svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819" /></svg></span>
+                    <h3 class="text-lg font-bold text-[#26201D] dark:text-white mb-1">
                         {{ app()->getLocale() === 'ar' ? 'لا توجد عقارات مطابقة' : 'No properties found' }}
                     </h3>
-                    <p class="text-gray-500 dark:text-gray-400 text-xs mb-4">
+                    <p class="text-[#6B5D54] dark:text-[#B5A599] text-xs mb-4">
                         {{ app()->getLocale() === 'ar' ? 'يرجى تجربة معايير بحث أخرى أو إعادة تعيين الفلاتر.' : 'Try changing your search filters to find more properties.' }}
                     </p>
                     @if ($this->active_filters_count > 0)
                         <button type="button" wire:click="resetFilters"
-                            class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition-colors">
+                            class="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold text-white bg-[#26201D] hover:bg-[#3A302B] dark:bg-[#8C7869] dark:hover:bg-[#7A6759] rounded-full transition-colors">
                             {{ app()->getLocale() === 'ar' ? 'إعادة تعيين الفلاتر' : 'Reset filters' }}
                         </button>
                     @endif

@@ -3,43 +3,67 @@
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
 
-/* `primary-*` utilities (bg-primary-700, ring-primary-500, text-primary-600...)
-   are used across ~8 public forms/components (property-detail, submission
-   and request forms, review forms, latest-news, the tax estimator, wishlist)
-   but Tailwind only generates a utility class for a color scale that's
-   actually declared -- with none defined, every one of these classes
-   compiled to nothing, rendering several primary action buttons (e.g.
-   "Send Inquiry") completely transparent. Matches this brand's existing
-   #2563eb (badge-sale, theme-color) at the 600 step, using Tailwind's own
-   "blue" scale for the rest so hover/focus/text variants all line up. */
+/* Unified Novixa Aqar architectural warm-bronze/espresso primary scale so
+   `primary-*` utilities across forms, buttons, and Livewire components match
+   the luxury design system consistently in both light and dark modes. */
 @theme {
-    --color-primary-50: #eff6ff;
-    --color-primary-100: #dbeafe;
-    --color-primary-200: #bfdbfe;
-    --color-primary-300: #93c5fd;
-    --color-primary-400: #60a5fa;
-    --color-primary-500: #3b82f6;
-    --color-primary-600: #2563eb;
-    --color-primary-700: #1d4ed8;
-    --color-primary-800: #1e40af;
-    --color-primary-900: #1e3a8a;
+    --color-primary-50: #FAF8F5;
+    --color-primary-100: #F2ECE4;
+    --color-primary-200: #E5DCD0;
+    --color-primary-300: #D1C2B2;
+    --color-primary-400: #B39E8B;
+    --color-primary-500: #8C7869;
+    --color-primary-600: #756254;
+    --color-primary-700: #5A4B40;
+    --color-primary-800: #3D332D;
+    --color-primary-900: #26201D;
 }
 
 :root {
-    --font-arabic: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+    --font-arabic: 'Cairo', 'Tajawal', 'Outfit', system-ui, -apple-system, sans-serif;
+    --bg-luxury-light: #FAF8F5;
+    --bg-luxury-dark: #141211;
+    --color-espresso: #26201D;
+    --color-espresso-hover: #171412;
+    --color-sand: #EBE6DF;
+    --color-bronze: #8C7869;
 }
 
-[dir="rtl"] body {
+body {
     font-family: var(--font-arabic);
+    background-color: var(--bg-luxury-light);
+}
+
+.dark body {
+    background-color: var(--bg-luxury-dark);
+}
+
+/* Custom luxury scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #FAF8F5;
+}
+.dark ::-webkit-scrollbar-track {
+    background: #141211;
+}
+::-webkit-scrollbar-thumb {
+    background: #D9D2C9;
+    border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background: #3A332F;
 }
 
 .property-card-hover {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .property-card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    transform: translateY(-6px);
+    box-shadow: 0 25px 35px -10px rgba(38, 32, 29, 0.12), 0 10px 15px -5px rgba(38, 32, 29, 0.06);
 }
 
 .whatsapp-btn {
@@ -54,12 +78,12 @@
 }
 
 .badge-featured {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    background: linear-gradient(135deg, #26201D 0%, #3D3430 100%);
     color: #ffffff;
 }
 
 .badge-sale {
-    background-color: #2563eb;
+    background-color: #26201D;
     color: #ffffff;
 }
 

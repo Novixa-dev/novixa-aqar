@@ -1,4 +1,17 @@
 {
+  "_GLTFLoader-DQtgxYUb.js": {
+    "file": "assets/GLTFLoader-DQtgxYUb.js",
+    "name": "GLTFLoader"
+  },
+  "node_modules/@google/model-viewer/lib/model-viewer.js": {
+    "file": "assets/model-viewer-C8NbJC4v.js",
+    "name": "model-viewer",
+    "src": "node_modules/@google/model-viewer/lib/model-viewer.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_GLTFLoader-DQtgxYUb.js"
+    ]
+  },
   "node_modules/leaflet/dist/images/layers-2x.png": {
     "file": "assets/layers-2x-Bpkbi35X.png",
     "src": "node_modules/leaflet/dist/images/layers-2x.png"
@@ -20,7 +33,7 @@
     "src": "node_modules/leaflet/dist/images/marker-shadow.png"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DBIsJN-Y.css",
+    "file": "assets/app-tLQngn_I.css",
     "name": "app",
     "names": [
       "app.css"
@@ -29,7 +42,7 @@
     "isEntry": true
   },
   "resources/css/filament/admin/theme.css": {
-    "file": "assets/theme-kVRgB2Bl.css",
+    "file": "assets/theme-CNz7TPc6.css",
     "name": "theme",
     "names": [
       "theme.css"
@@ -38,12 +51,26 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-BP2QZa4H.js",
+    "file": "assets/app-BOY-s5et.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
+    "dynamicImports": [
+      "resources/js/leaflet.js",
+      "resources/js/model-3d-viewer.js",
+      "node_modules/@google/model-viewer/lib/model-viewer.js"
+    ]
+  },
+  "resources/js/leaflet.js": {
+    "file": "assets/leaflet-CTjFPANo.js",
+    "name": "leaflet",
+    "src": "resources/js/leaflet.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ],
     "css": [
-      "assets/app-1DTFk8zz.css"
+      "assets/leaflet-1DTFk8zz.css"
     ],
     "assets": [
       "assets/marker-icon-2x-_ZA0WGCc.png",
@@ -51,6 +78,15 @@
       "assets/marker-shadow-f7SaPCxT.png",
       "assets/layers-BWBAp2CZ.png",
       "assets/layers-2x-Bpkbi35X.png"
+    ]
+  },
+  "resources/js/model-3d-viewer.js": {
+    "file": "assets/model-3d-viewer-DhGh-_h9.js",
+    "name": "model-3d-viewer",
+    "src": "resources/js/model-3d-viewer.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_GLTFLoader-DQtgxYUb.js"
     ]
   }
 }

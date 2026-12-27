@@ -47,7 +47,7 @@ return [
     'currency' => env('BRAND_CURRENCY', 'ر.ي'),
 
     // Browser chrome / PWA theme color (the <meta name="theme-color"> tag).
-    'theme_color' => env('BRAND_THEME_COLOR', '#2563eb'),
+    'theme_color' => env('BRAND_THEME_COLOR', '#26201D'),
 
     // Absolute URL or a path under public/. Used for og:image / twitter:image
     // when a page provides none (1200×630 recommended).

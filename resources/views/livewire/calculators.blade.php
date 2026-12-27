@@ -1,7 +1,7 @@
 <div class="container mx-auto px-4 lg:px-8 py-12" x-data="{ calculatorType: 'mortgage' }">
     <!-- Header -->
     <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4 border border-blue-100 dark:border-blue-800">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#8C7869]/10 text-[#8C7869] text-xs font-bold uppercase tracking-wider mb-4 border border-[#8C7869]/25">
             {{ __('Calculators') }}
         </span>
         <h1 class="text-3xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tight mb-4">
@@ -16,17 +16,17 @@
     <div class="flex flex-wrap items-center justify-center gap-2 mb-10 max-w-2xl mx-auto p-1.5 bg-gray-100 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700">
         <button x-on:click="calculatorType = 'mortgage'" 
                 class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all" 
-                x-bind:class="calculatorType === 'mortgage' ? 'bg-white dark:bg-gray-700 text-blue-600 dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900'">
+                x-bind:class="calculatorType === 'mortgage' ? 'bg-white dark:bg-[#26201D] text-[#26201D] dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900'">
             {{ __('Mortgage & Financing Calculator') }}
         </button>
         <button x-on:click="calculatorType = 'costOfMoving'" 
                 class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all" 
-                x-bind:class="calculatorType === 'costOfMoving' ? 'bg-white dark:bg-gray-700 text-blue-600 dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900'">
+                x-bind:class="calculatorType === 'costOfMoving' ? 'bg-white dark:bg-[#26201D] text-[#26201D] dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900'">
             {{ app()->getLocale() === 'ar' ? 'تكاليف الانتقال' : 'Cost of Moving' }}
         </button>
         <button x-on:click="calculatorType = 'stampDuty'" 
                 class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all" 
-                x-bind:class="calculatorType === 'stampDuty' ? 'bg-white dark:bg-gray-700 text-blue-600 dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900'">
+                x-bind:class="calculatorType === 'stampDuty' ? 'bg-white dark:bg-[#26201D] text-[#26201D] dark:text-white shadow-sm' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900'">
             {{ app()->getLocale() === 'ar' ? 'رسوم التسجيل' : 'Registration Fees' }}
         </button>
     </div>
@@ -68,18 +68,18 @@
             </div>
         </div>
         <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
-            <button wire:click="calculateMortgage" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all text-sm" type="button">
+            <button wire:click="calculateMortgage" class="px-8 py-3 bg-[#26201D] hover:bg-[#3A302B] dark:bg-[#8C7869] dark:hover:bg-[#7A6759] text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all text-sm" type="button">
                 {{ __('Calculate') }}
             </button>
         </div>
 
         @if($mortgageResult)
-            <div class="mt-8 p-6 bg-blue-50 dark:bg-blue-900/30 rounded-2xl border border-blue-100 dark:border-blue-800">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-blue-900 dark:text-blue-200 mb-4">{{ app()->getLocale() === 'ar' ? 'النتائج التقديرية:' : 'Estimated Results:' }}</h3>
+            <div class="mt-8 p-6 bg-[#8C7869]/10 rounded-2xl border border-[#8C7869]/25">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-[#26201D] dark:text-[#E5DCD0] mb-4">{{ app()->getLocale() === 'ar' ? 'النتائج التقديرية:' : 'Estimated Results:' }}</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-xs">
+                    <div class="bg-white dark:bg-[#1E1916] p-4 rounded-xl shadow-xs">
                         <span class="text-xs text-gray-500 dark:text-gray-400 block mb-1">{{ __('Monthly Payment') }}</span>
-                        <span class="text-xl font-black text-blue-600 dark:text-blue-400">{{ app(\App\Services\CurrencyService::class)->format($mortgageResult['monthly_payment'] ?? 0) }}</span>
+                        <span class="text-xl font-black text-[#8C7869] dark:text-amber-300">{{ app(\App\Services\CurrencyService::class)->format($mortgageResult['monthly_payment'] ?? 0) }}</span>
                     </div>
                     <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-xs">
                         <span class="text-xs text-gray-500 dark:text-gray-400 block mb-1">{{ __('Total Payment') }}</span>
@@ -128,15 +128,15 @@
             </div>
         </div>
         <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
-            <button wire:click="calculateCostOfMoving" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all text-sm" type="button">
+            <button wire:click="calculateCostOfMoving" class="px-8 py-3 bg-[#26201D] hover:bg-[#3A302B] dark:bg-[#8C7869] dark:hover:bg-[#7A6759] text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all text-sm" type="button">
                 {{ __('Calculate') }}
             </button>
         </div>
 
         @if($costOfMovingResult)
-            <div class="mt-8 p-6 bg-blue-50 dark:bg-blue-900/30 rounded-2xl border border-blue-100 dark:border-blue-800">
+            <div class="mt-8 p-6 bg-[#8C7869]/10 rounded-2xl border border-[#8C7869]/25">
                 <span class="text-xs text-gray-500 dark:text-gray-400 block mb-1">{{ app()->getLocale() === 'ar' ? 'إجمالي تكاليف الانتقال التقديرية:' : 'Total Estimated Moving Cost:' }}</span>
-                <span class="text-3xl font-black text-blue-600 dark:text-blue-400">{{ app(\App\Services\CurrencyService::class)->format($costOfMovingResult['total_cost'] ?? 0) }}</span>
+                <span class="text-3xl font-black text-[#8C7869] dark:text-amber-300">{{ app(\App\Services\CurrencyService::class)->format($costOfMovingResult['total_cost'] ?? 0) }}</span>
             </div>
         @endif
     </div>
@@ -157,15 +157,15 @@
             </div>
         </div>
         <div class="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
-            <button wire:click="calculateStampDuty" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all text-sm" type="button">
+            <button wire:click="calculateStampDuty" class="px-8 py-3 bg-[#26201D] hover:bg-[#3A302B] dark:bg-[#8C7869] dark:hover:bg-[#7A6759] text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all text-sm" type="button">
                 {{ __('Calculate') }}
             </button>
         </div>
 
         @if($stampDutyResult)
-            <div class="mt-8 p-6 bg-blue-50 dark:bg-blue-900/30 rounded-2xl border border-blue-100 dark:border-blue-800">
+            <div class="mt-8 p-6 bg-[#8C7869]/10 rounded-2xl border border-[#8C7869]/25">
                 <span class="text-xs text-gray-500 dark:text-gray-400 block mb-1">{{ app()->getLocale() === 'ar' ? 'إجمالي الرسوم التقديرية:' : 'Estimated Total Fees:' }}</span>
-                <span class="text-3xl font-black text-blue-600 dark:text-blue-400">{{ app(\App\Services\CurrencyService::class)->format($stampDutyResult['total_tax'] ?? 0, 'YER') }}</span>
+                <span class="text-3xl font-black text-[#8C7869] dark:text-amber-300">{{ app(\App\Services\CurrencyService::class)->format($stampDutyResult['total_tax'] ?? 0, 'YER') }}</span>
             </div>
         @endif
     </div>
