@@ -24,8 +24,13 @@ class CurrencyServiceTest extends TestCase
         $this->assertSame('99.95 ر.س', $currency->format(99.95, 'SAR'));
     }
 
+    public function test_legacy_codes_still_render_with_their_symbol(): void
+    {
+        $this->assertSame('£1,000', app(CurrencyService::class)->format(1000, 'GBP'));
+    }
+
     public function test_unknown_codes_fall_back_to_the_code_as_symbol(): void
     {
-        $this->assertSame('GBP1,000', app(CurrencyService::class)->format(1000, 'GBP'));
+        $this->assertSame('EUR1,000', app(CurrencyService::class)->format(1000, 'EUR'));
     }
 }

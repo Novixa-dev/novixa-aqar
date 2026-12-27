@@ -29,9 +29,11 @@ return new class extends Migration
             ->whereNotIn('id', DB::query()->fromSub($keep, 'keep')->select('id'))
             ->delete();
 
-        Schema::table('settings', function (Blueprint $table) {
+        // Guard against deployments where the table-creation migration already
+        // added this unique index inline so migrate-from-scratch stays idempotent.
+        Schema::whenTableDoesntHaveIndex('settings', ['group', 'name'], function (Blueprint $table) {
             $table->unique(['group', 'name']);
-        });
+        }, 'unique');
     }
 
     /**
@@ -39,8 +41,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('settings', function (Blueprint $table) {
+        Schema::whenTableHasIndex('settings', ['group', 'name'], function (Blueprint $table) {
             $table->dropUnique(['group', 'name']);
-        });
+        }, 'unique');
     }
 };
