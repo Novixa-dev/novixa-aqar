@@ -1,6 +1,6 @@
 <div class="bg-white dark:bg-gray-900 py-8">
-    <div class="container mx-auto px-4">
-        <div class="max-w-7xl mx-auto">
+    <div class="site-container">
+        <div>
             <!-- Header -->
             <div class="mb-8">
                 <h1 class="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-2">
@@ -64,6 +64,8 @@
                                     <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
                                 </svg>
                             </button>
+
+                            <x-property-tour-link :property="$property" class="absolute top-3 start-3 z-10" />
 
                             <a href="{{ route('property.detail', $property->id) }}">
                                 <img class="rounded-t-lg w-full h-48 object-cover"

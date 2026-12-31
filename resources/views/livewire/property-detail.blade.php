@@ -34,7 +34,7 @@
     
         <section>
             <section class="py-8 bg-white md:py-12 dark:bg-gray-900 antialiased">
-                <div class="max-w-screen-xl px-4 mx-auto 2xl:px-0">
+                <div class="site-container">
                     <div class="lg:grid lg:grid-cols-2 lg:gap-8 xl:gap-12 items-start">
                         <!-- Left: Property Hero Media -->
                         @php
@@ -53,13 +53,7 @@
                                         {{ $property->translated_type }}
                                     </span>
                                 </div>
-                                @if($property->hasVirtualExperience())
-                                    <a href="#virtual-tour-section"
-                                        class="absolute top-4 end-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-black text-white bg-purple-600/90 backdrop-blur-md shadow-lg hover:bg-purple-500 transition-colors">
-                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" /></svg>
-                                        {{ app()->getLocale() === 'ar' ? 'جولة افتراضية / 3D' : 'VR / 3D Tour' }}
-                                    </a>
-                                @endif
+                                <x-property-tour-link :property="$property" local show-label class="absolute top-4 end-4" />
                             </div>
 
                             @if($galleryMedia->count() > 1)
@@ -77,27 +71,6 @@
                                 </div>
                             @endif
 
-                            @if($property->hasMedia('3d_models'))
-                                <div class="mt-6">
-                                    <div class="flex items-center justify-between mb-3">
-                                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                                            <svg class="w-5 h-5 inline me-2 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
-                                            </svg>
-                                            {{ app()->getLocale() === 'ar' ? 'نموذج العقار ثلاثي الأبعاد' : '3D Property Model' }}
-                                        </h3>
-                                    </div>
-                                    <model-viewer 
-                                        src="{{ $property->getFirstMediaUrl('3d_models') }}"
-                                        alt="3D model of {{ $property->title }}"
-                                        camera-controls
-                                        touch-action="pan-y"
-                                        auto-rotate
-                                        shadow-intensity="1"
-                                        class="w-full h-80 bg-gray-100 dark:bg-gray-800 rounded-2xl">
-                                    </model-viewer>
-                                </div>
-                            @endif
                         </div>
 
                         <!-- Right: Property Info & Actions -->
@@ -243,13 +216,7 @@
                                      {{ app()->getLocale() === 'ar' ? 'إرسال استفسار' : 'Send Inquiry' }}
                                  </button>
 
-                                @if($property->hasVirtualExperience())
-                                    <a href="#virtual-tour-section"
-                                        class="inline-flex items-center justify-center py-3 px-5 text-xs font-bold text-white bg-purple-600 hover:bg-purple-500 rounded-2xl shadow-md transition-colors">
-                                        <svg class="w-4 h-4 me-1.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" /></svg>
-                                        {{ app()->getLocale() === 'ar' ? 'جولة افتراضية / 3D' : 'VR / 3D Tour' }}
-                                    </a>
-                                @endif
+                                <x-property-tour-link :property="$property" local show-label />
 
                                 <a href="#" title="" data-modal-target="scheduleViewingModal"
                                     data-modal-toggle="scheduleViewingModal"
@@ -507,8 +474,10 @@
                                             <div>
                                                 <p class="font-semibold">{{ app()->getLocale() === 'ar' ? 'مؤشر كفاءة الطاقة' : 'Energy Efficiency Score' }}:
                                                     {{ $property->energy_score }}/100</p>
-                                                <p class="text-sm text-gray-600">{{ app()->getLocale() === 'ar' ? 'آخر تحديث' : 'Last updated' }}:
-                                                    {{ $property->energy_rating_date->translatedFormat('d M Y') }}</p>
+                                                @if($property->energy_rating_date)
+                                                    <p class="text-sm text-gray-600">{{ app()->getLocale() === 'ar' ? 'آخر تحديث' : 'Last updated' }}:
+                                                        {{ $property->energy_rating_date->translatedFormat('d M Y') }}</p>
+                                                @endif
                                             </div>
                                         </div>
                                         <p class="mt-2 text-sm text-gray-600">
@@ -537,7 +506,6 @@
                                 <div class="my-2">
                                     <div class="flex items-center justify-between mb-2">
                                         <span class="text-gray-500 font-semibold">{{ app()->getLocale() === 'ar' ? 'تحليلات الاستثمار' : 'Investment Analytics' }}</span>
-                                        <span class="text-xs text-gray-400">{{ app()->getLocale() === 'ar' ? 'رؤى مدعومة بالذكاء الاصطناعي' : 'AI-Powered Insights' }}</span>
                                     </div>
                                     
                                     <div class="bg-gradient-to-r from-[#FAF8F5] to-stone-100 dark:from-gray-800 dark:to-gray-700 rounded-lg p-4 space-y-4">
@@ -618,20 +586,6 @@
                                         </div>
                                         @endif
                                         
-                                        <!-- Investment Simulator Link -->
-                                        <div class="text-center pt-2">
-                                            <button wire:click="toggleInvestmentSimulation" 
-                                                class="inline-flex items-center px-4 py-2 bg-[#8C7869] hover:bg-[#7A6759] text-white text-sm font-medium rounded-lg transition duration-150 ease-in-out">
-                                                <svg class="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                                </svg>
-                                                @if(app()->getLocale() === 'ar')
-                                                    {{ $showInvestmentSimulation ? 'إخفاء' : 'عرض' }} محاكي الاستثمار المتقدم
-                                                @else
-                                                    {{ $showInvestmentSimulation ? 'Hide' : 'Show' }} Advanced Investment Simulator
-                                                @endif
-                                            </button>
-                                        </div>
                                     </div>
                                 </div>
                                 @endif
@@ -651,46 +605,47 @@
                         </p>
                     </div>
 
-                    {{-- Scroll target shared by every VR/3D entry point below (hero badge,
-                         Interactive Buttons Bar button) regardless of which of the three
-                         independent mechanisms (virtual_tour_url, model_3d_url, '3d_models'
-                         media) actually renders further down the page. --}}
                     @if($property->hasVirtualExperience())
-                        <div id="virtual-tour-section"></div>
-                    @endif
-
-                    {{-- Virtual Tour Section --}}
-                    @if($property->virtual_tour_url)
-                        <div class="w-full mt-8 mb-8">
-                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">{{ __('Virtual Tour') }}</h2>
-                                <div class="flex flex-wrap gap-2">
-                                    <button type="button" wire:click="toggleVirtualTour"
-                                        class="inline-flex items-center px-4 py-2 rounded-lg bg-[#8C7869] hover:bg-[#7A6759] text-white text-sm font-medium transition-colors">
-                                        {{ $showVirtualTour ? __('Hide Virtual Tour') : __('View Virtual Tour') }}
-                                    </button>
-                                    @if($property->live_tour_available)
-                                        <button type="button" wire:click="openScheduleLiveTourModal"
-                                            class="inline-flex items-center px-4 py-2 rounded-lg border border-[#8C7869] text-[#8C7869] dark:text-[#8C7869] dark:border-[#8C7869] hover:bg-[#8C7869]/10 dark:hover:bg-gray-800 text-sm font-medium transition-colors">
-                                            {{ __('Schedule Live Tour') }}
-                                        </button>
+                        <section id="virtual-tour-section" tabindex="-1" aria-labelledby="virtual-tour-heading"
+                            class="my-8 w-full scroll-mt-24">
+                            <div class="overflow-hidden rounded-3xl border border-[#EBE6DF] bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
+                                <div class="px-5 py-4 sm:px-7">
+                                    <h2 id="virtual-tour-heading" class="text-xl font-black text-gray-900 dark:text-white sm:text-2xl">{{ __('Virtual Tour') }}</h2>
+                                    @if($property->demoTourFile())
+                                        <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">{{ app()->getLocale() === 'ar' ? 'جولة توضيحية لبيانات العرض' : 'Illustrative tour for this demo listing' }}</p>
                                     @endif
                                 </div>
-                            </div>
-                            @if($showVirtualTour)
-                                <div class="aspect-video w-full rounded-lg overflow-hidden bg-black">
-                                    {!! $property->getVirtualTourEmbed() !!}
-                                </div>
-                            @endif
-                        </div>
-                    @endif
 
-                    {{-- 3D Model Viewer Section --}}
-                    @if($property->model_3d_url)
-                        <div class="w-full mt-8 mb-8">
-                            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">{{ app()->getLocale() === 'ar' ? 'نموذج العقار ثلاثي الأبعاد' : '3D Property Model' }}</h2>
-                            <x-model-3d-viewer :modelUrl="$property->model_3d_url" :propertyTitle="$property->title" />
-                        </div>
+                                @if($demoTourFile = $property->demoTourFile())
+                                    <x-demo-tour :file="$demoTourFile" :property="$property" />
+                                @elseif($tourEmbed = $property->getVirtualTourEmbed())
+                                    @if(in_array(strtolower((string) parse_url($property->virtual_tour_url, PHP_URL_HOST)), ['kuula.co', 'www.kuula.co'], true))
+                                        <x-kuula-tour :embed="$tourEmbed" :url="$property->virtual_tour_url" />
+                                    @else
+                                        <div class="h-[clamp(20rem,60svh,38rem)] bg-gray-900 [&>iframe]:block [&>iframe]:size-full" wire:ignore>
+                                            {!! $tourEmbed !!}
+                                        </div>
+                                    @endif
+                                @endif
+
+                                @if($property->model_3d_url)
+                                    <div class="p-4 sm:p-6">
+                                        <x-model-3d-viewer :modelUrl="$property->model_3d_url" :propertyTitle="$property->title" />
+                                    </div>
+                                @endif
+
+                                @if($property->hasMedia('3d_models'))
+                                    <model-viewer
+                                        src="{{ $property->getFirstMediaUrl('3d_models') }}"
+                                        alt="{{ $property->title }}"
+                                        camera-controls
+                                        touch-action="pan-y"
+                                        shadow-intensity="1"
+                                        class="block h-[clamp(20rem,60svh,38rem)] w-full bg-gray-100 dark:bg-gray-900">
+                                    </model-viewer>
+                                @endif
+                            </div>
+                        </section>
                     @endif
 
                     {{-- Property History Section --}}

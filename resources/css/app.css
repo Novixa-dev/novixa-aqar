@@ -3,6 +3,30 @@
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
 
+@utility site-container {
+    @apply mx-auto w-full px-4 lg:px-0;
+
+    @variant sm {
+        width: min(100%, 40rem);
+    }
+
+    @variant md {
+        width: min(100%, 48rem);
+    }
+
+    @variant lg {
+        width: min(100%, 65rem);
+    }
+
+    @variant xl {
+        width: min(100%, 81rem);
+    }
+
+    @variant 2xl {
+        width: min(100%, 97rem);
+    }
+}
+
 /* Unified Novixa Aqar architectural warm-bronze/espresso primary scale so
    `primary-*` utilities across forms, buttons, and Livewire components match
    the luxury design system consistently in both light and dark modes. */

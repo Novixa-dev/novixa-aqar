@@ -1,4 +1,4 @@
-<div class="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
+<div class="site-container max-w-4xl py-4 sm:py-6 lg:py-8">
     <div class="mb-8 border-b border-gray-200 dark:border-gray-700 pb-5">
         <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">{{ app()->getLocale() === 'ar' ? 'إضافة عقار جديد للبيع أو الإيجار' : 'List a New Property for Sale or Rent' }}</h1>
         <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">

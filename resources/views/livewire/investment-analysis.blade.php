@@ -1,4 +1,4 @@
-<div class="container mx-auto px-4 py-8">
+<div class="site-container py-8">
     <h2 class="text-2xl font-semibold mb-4">{{ app()->getLocale() === 'ar' ? 'تحليل الاستثمار لـ' : 'Investment Analysis for' }} {{ $property->title }}</h2>
 
     <form wire:submit.prevent="analyze" class="mb-8">

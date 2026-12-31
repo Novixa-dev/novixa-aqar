@@ -1,5 +1,5 @@
 <footer class="bg-[#1D1715] text-[#D5C9BF] pt-16 pb-8 border-t border-[#332A26]">
-    <div class="container mx-auto px-4 lg:px-8">
+    <div class="site-container">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             <!-- Col 1: Brand & Bio -->
             <div class="space-y-4">

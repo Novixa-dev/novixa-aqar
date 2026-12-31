@@ -11,3 +11,16 @@ window.loadModel3DViewer = () => import('./model-3d-viewer.js').then((module) =>
 if (document.querySelector('model-viewer')) {
     import('@google/model-viewer');
 }
+
+if (document.querySelector('property-tour')) {
+    import('./property-tour.js').catch(() => {
+        document.querySelectorAll('property-tour').forEach((tour) => {
+            tour.querySelector('[data-tour-loading]').hidden = true;
+            tour.querySelector('[data-tour-error]').hidden = false;
+        });
+    });
+}
+
+if (document.querySelector('kuula-tour')) {
+    import('./kuula-tour.js');
+}

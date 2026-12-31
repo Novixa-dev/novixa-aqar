@@ -20,7 +20,7 @@
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(140,120,105,0.25),transparent_70%)]"></div>
         </div>
 
-        <div class="relative z-10 container mx-auto px-4 lg:px-8 text-center max-w-4xl">
+        <div class="relative z-10 site-container text-center max-w-4xl">
             <!-- Main Headline -->
             <h1 class="text-4xl sm:text-6xl font-black text-white leading-tight tracking-tight mb-5">
                 {{ app()->getLocale() === 'ar' ? 'أخبار وتقارير السوق العقاري' : 'Real Estate News & Market Reports' }}
@@ -34,8 +34,8 @@
     </div>
 
     <!-- Search & Filter Bar (Floating Container) -->
-    <div class="relative z-20 container mx-auto px-4 lg:px-8 -mt-8 mb-12">
-        <div class="max-w-5xl mx-auto bg-white dark:bg-[#1C1816] rounded-2xl p-4 sm:p-5 shadow-xl border border-stone-200/80 dark:border-stone-800">
+    <div class="relative z-20 site-container -mt-8 mb-12">
+        <div class="bg-white dark:bg-[#1C1816] rounded-2xl p-4 sm:p-5 shadow-xl border border-stone-200/80 dark:border-stone-800">
             <div class="flex flex-col sm:flex-row gap-4 items-center justify-between">
                 <!-- Search Input with Icon -->
                 <div class="flex-1 w-full relative">
@@ -67,10 +67,10 @@
     </div>
 
     <!-- Main Content Container -->
-    <div class="container mx-auto px-4 lg:px-8 pb-20">
+    <div class="site-container pb-20">
         <!-- Featured News Section (When no active search/filters) -->
         @if($featuredNews->count() > 0 && !$search && !$featuredOnly)
-            <div class="max-w-6xl mx-auto mb-16">
+            <div class="mb-16">
                 <!-- Section Header -->
                 <div class="flex items-center justify-between mb-8">
                     <div class="flex items-center gap-2.5">
@@ -198,7 +198,7 @@
         @endif
 
         <!-- All Articles Section -->
-        <div class="max-w-6xl mx-auto">
+        <div>
             <!-- Section Title -->
             <div class="flex items-center justify-between mb-8 pb-4 border-b border-stone-200/80 dark:border-stone-800">
                 <h2 class="text-xl sm:text-2xl font-black text-stone-900 dark:text-white tracking-tight flex items-center gap-2">

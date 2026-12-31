@@ -15,7 +15,7 @@
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(140,120,105,0.25),transparent_70%)]"></div>
         </div>
 
-        <div class="relative z-10 container mx-auto px-4 lg:px-8 text-center max-w-4xl">
+        <div class="relative z-10 site-container text-center max-w-4xl">
             <!-- Main Headline -->
             <h1 class="text-4xl sm:text-6xl font-black text-white leading-tight tracking-tight mb-5">
                 {{ app()->getLocale() === 'ar' ? 'تواصل مع '.$brand->name('ar') : 'Contact '.$brand->name('en') }}
@@ -29,8 +29,8 @@
     </div>
 
     <!-- Quick Channels Strip -->
-    <div class="relative z-20 container mx-auto px-4 lg:px-8 -mt-8 mb-12">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="relative z-20 site-container -mt-8 mb-12">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <!-- WhatsApp Channel -->
             <a href="https://wa.me/{{ $brand->phoneDigits() }}?text={{ urlencode(app()->getLocale() === 'ar' ? 'مرحباً، أود الاستفسار عن عروض وخدمات '.$brand->name('ar') : 'Hello, I would like to inquire about '.$brand->name('en').' listings.') }}"
                target="_blank"
@@ -78,8 +78,8 @@
     </div>
 
     <!-- Main Content Grid -->
-    <div class="container mx-auto px-4 lg:px-8 mb-20">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div class="site-container mb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <!-- Left Column: Fast Contact Card & Regional Branches (5 cols) -->
             <div class="lg:col-span-5 space-y-6">
                 <!-- Fast Contact VIP Card -->

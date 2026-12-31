@@ -3,7 +3,7 @@
 @section('title', 'Create Booking')
 
 @section('content')
-<div class="container">
+<div class="site-container">
     <h1>Create Booking</h1>
     <form action="{{ route('bookings.store') }}" method="POST">
         @csrf

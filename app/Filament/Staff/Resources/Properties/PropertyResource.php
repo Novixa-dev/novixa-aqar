@@ -3,6 +3,8 @@
 namespace App\Filament\Staff\Resources\Properties;
 
 use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Utilities\Get;
+use Illuminate\Validation\Rule;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
@@ -162,12 +164,15 @@ class PropertyResource extends Resource
                     ->required(),
                 DatePicker::make('sold_date'),
                 TextInput::make('virtual_tour_url')
-                    ->url()
+                    ->rule(fn (Get $get) => $get('virtual_tour_provider') === 'demo_360'
+                        ? Rule::in(Property::DEMO_TOUR_FILES)
+                        : 'url')
                     ->maxLength(255)
                     ->label(__('filament.fields.virtual_tour_url'))
                     ->helperText(__('Enter the URL for the virtual tour (Matterport, Kuula, etc.)')),
                 Select::make('virtual_tour_provider')
                     ->options(fn () => [
+                        'demo_360' => app()->getLocale() === 'ar' ? 'جولة العرض المحلية' : 'Built-in demo tour',
                         'matterport' => 'Matterport',
                         'kuula' => 'Kuula',
                         '3d_vista' => '3D Vista',

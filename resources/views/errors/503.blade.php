@@ -3,7 +3,7 @@
 @section('title', app()->getLocale() === 'ar' ? 'الموقع تحت الصيانة' : 'Site Under Maintenance')
 
 @section('content')
-    <div class="flex flex-col items-center justify-center min-h-[60vh] px-4 py-16 text-center">
+    <div class="site-container flex flex-col items-center justify-center min-h-[60vh] py-16 text-center">
         <p class="text-7xl font-bold tracking-tight text-yellow-500 dark:text-yellow-400">{{ app()->getLocale() === 'ar' ? '٥٠٣' : '503' }}</p>
         <h1 class="mt-4 text-2xl font-semibold text-gray-900 dark:text-white">
             {{ app()->getLocale() === 'ar' ? 'الموقع تحت الصيانة' : 'Site Under Maintenance' }}

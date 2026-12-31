@@ -54,6 +54,36 @@
         @include('googletagmanager::head')
     @endif
 
+    <!-- Apply the visitor's theme before the stylesheets load. -->
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const applyTheme = (isDark) => {
+                root.classList.toggle('dark', isDark);
+                root.style.colorScheme = isDark ? 'dark' : 'light';
+            };
+
+            let savedTheme;
+            try {
+                savedTheme = localStorage.getItem('theme');
+            } catch {
+                // Storage can be disabled by the browser.
+            }
+            applyTheme(savedTheme === 'dark');
+
+            window.toggleTheme = () => {
+                const isDark = !root.classList.contains('dark');
+                applyTheme(isDark);
+                try {
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                } catch {
+                    // The visitor can still change this page's theme.
+                }
+                window.dispatchEvent(new CustomEvent('theme-changed', { detail: { isDark } }));
+            };
+        })();
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,25 +113,6 @@
             background: linear-gradient(to left, #26201D, #8C7869, #C8A98E);
         }
     </style>
-    <!-- Theme Initialization Script (Prevent Flash) -->
-    <script>
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-        
-        window.toggleTheme = function() {
-            if (document.documentElement.classList.contains('dark')) {
-                document.documentElement.classList.remove('dark');
-                localStorage.theme = 'light';
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.theme = 'dark';
-            }
-            window.dispatchEvent(new CustomEvent('theme-changed', { detail: { isDark: document.documentElement.classList.contains('dark') } }));
-        };
-    </script>
 </head>
 <body class="font-sans antialiased bg-[#FAF8F5] dark:bg-[#141211] text-[#26201D] dark:text-[#F5F2EE] selection:bg-[#26201D] selection:text-white transition-colors duration-200">
     <!-- Top Progress Bar Element -->

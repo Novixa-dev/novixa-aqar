@@ -21,7 +21,7 @@
 @endif
 
 <header class="sticky top-0 z-50 w-full bg-[#211C19]/92 backdrop-blur-md border-b border-white/10 text-white transition-all duration-200">
-    <div class="container mx-auto px-4 lg:px-8">
+    <div class="site-container">
         <div class="flex items-center justify-between h-20">
             <!-- Brand Logo & Identity -->
             <a href="/" class="flex items-center gap-3 group shrink-0 min-w-0">
@@ -61,13 +61,8 @@
                 </a>
             </nav>
 
-            <!-- Actions: Contact CTA + Theme Toggle + Language Switcher + Auth -->
+            <!-- Actions: Theme Toggle + Language Switcher + Auth -->
             <div class="flex items-center gap-2.5 sm:gap-3">
-                <!-- Contact CTA Pill Button -->
-                <a href="{{ route('contact') }}" class="hidden 2xl:inline-flex items-center justify-center px-5 py-2 rounded-full bg-[#8C7869] hover:bg-[#7A6759] text-white text-xs font-bold shadow-md transition-all active:scale-95 border border-white/10">
-                    {{ app()->getLocale() === 'ar' ? 'تواصل معنا' : 'Contact Us' }}
-                </a>
-
                 <!-- Theme Toggle Button -->
                 <button type="button"
                         onclick="window.toggleTheme()"
