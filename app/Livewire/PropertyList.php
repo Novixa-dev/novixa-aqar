@@ -48,11 +48,6 @@ class PropertyList extends Component
 
     protected $listeners = ['applyAdvancedFilters', 'favoriteAdded' => '$refresh', 'favoriteRemoved' => '$refresh'];
 
-    public function mount()
-    {
-        $this->resetPage();
-    }
-    
     protected $queryString = [
         'search' => ['except' => ''],
         'status' => ['except' => ''],
@@ -107,11 +102,11 @@ class PropertyList extends Component
                 $query->where('is_featured', true);
             }
 
-            $query->latest()->with('media');
+            $query->latest()->orderByDesc('id')->with('media');
 
             return $query->paginate(12);
         } catch (Exception $e) {
-            return Property::publiclyVisible()->latest()->with('media')->paginate(12);
+            return Property::publiclyVisible()->latest()->orderByDesc('id')->with('media')->paginate(12);
         }
     }
 
@@ -179,10 +174,15 @@ class PropertyList extends Component
             : 'Search saved. We will alert you when new matching listings are published.');
     }
 
-    public function updatedSearch()
+    public function updated($property): void
     {
-        $this->resetPage();
-        $this->dispatch('filtersChanged', $this->getFilters());
+        if (in_array($property, ['search', 'status', 'propertyType', 'minBedrooms', 'minBathrooms', 'minPrice', 'maxPrice'], true)) {
+            $this->resetPage();
+        }
+
+        if ($property === 'search') {
+            $this->dispatch('filtersChanged', $this->getFilters());
+        }
     }
 
     public function getActiveFiltersCountProperty(): int

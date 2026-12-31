@@ -38,7 +38,7 @@
     <script type="application/ld+json">{!! $newsJsonLd !!}</script>
     <script type="application/ld+json">{!! $breadcrumbJsonLd !!}</script>
 @endpush
-    <div class="container mx-auto px-4 max-w-4xl">
+    <div class="site-container max-w-4xl">
         <!-- Back Button -->
         <div class="mb-8">
             <a href="{{ route('news.list') }}"

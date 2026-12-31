@@ -2,119 +2,190 @@
 
 namespace Database\Seeders;
 
-use App\Support\DemoAccounts;
 use App\Models\Neighborhood;
 use App\Models\Property;
 use App\Models\PropertyCategory;
 use App\Models\User;
+use App\Support\DemoAccounts;
 use Illuminate\Database\Seeder;
-use Faker\Factory as Faker;
 
 class PropertySeeder extends Seeder
 {
-    /** The seeded demo agent that properties should be attributed to, rather than the admin account. */
-    private ?int $agentUserId = null;
+    private const SEAFRONT_TOUR_URL = 'https://kuula.co/share/collection/7l2nJ';
 
-    /**
-     * Matches DemoWorkflowSeeder's own hardcoded team id (the single demo
-     * agency team created by DefaultTeamSeeder). Without this, every
-     * property created here had a NULL team_id — PropertyPolicy's
-     * ownership check (direct user_id match OR shared team_id) then
-     * silently blocked staff/agent from editing the vast majority of the
-     * seeded inventory (measured: staff could edit only 3 of 36 properties
-     * before this fix, all of which happened to be team-scoped by
-     * coincidence via the live Filament create form during testing).
-     */
-    private int $teamId = 1;
+    /** Tour URLs attached by the previous demo seed. */
+    private const LEGACY_TOURS = [
+        self::SEAFRONT_TOUR_URL,
+        'https://my.matterport.com/show/?m=zEWsxhZpGba',
+        'https://kuula.co/share/7Jd0M',
+    ];
 
-    public function run()
+    public function run(): void
     {
-        $faker = Faker::create('ar_SA');
-        $this->agentUserId = User::role('agent')->first()?->id ?? User::where('email', DemoAccounts::email('super_admin'))->first()?->id;
-
-        // Properties have no natural unique key (nothing stable to
-        // firstOrCreate against), so re-running this unconditionally created
-        // 28 brand-new duplicate properties on every invocation -- silently
-        // multiplying the demo inventory across repeated `db:seed` runs
-        // (confirmed live: multiple partial reseed attempts on Railway while
-        // iterating on an unrelated storage-permission fix left the property
-        // count at multiples of 28). Property creation itself needs to run
-        // exactly once; gallery-photo attachment already has its own
-        // per-property guard below and must still run every time to backfill
-        // any property that doesn't have photos yet.
-        if (! Property::exists()) {
-            $salesCategory = PropertyCategory::where('name', 'sales')->first();
-            $lettingsCategory = PropertyCategory::where('name', 'lettings')->first();
-            $hmoCategory = PropertyCategory::where('name', 'hmo')->first();
-
-            $this->createArabicProperties($salesCategory, 'sales');
-            $this->createArabicProperties($lettingsCategory, 'lettings');
-
-            if ($hmoCategory) {
-                $this->createHmoProperties($hmoCategory, 4);
-            }
-        }
-
-        $this->attachGalleryPhotos();
-    }
-
-    /**
-     * Attach the bundled demo gallery photos (database/seeders/media/*.jpg)
-     * to every property so listings render with real imagery. Photos cycle
-     * deterministically; each property gets 2–3 shots.
-     */
-    private function attachGalleryPhotos(): void
-    {
-        $photos = glob(database_path('seeders/media/prop-*.jpg'));
-
-        if (empty($photos)) {
+        if (app()->isProduction() && Property::exists()) {
             return;
         }
 
-        sort($photos);
+        $agent = User::role('agent')->first()
+            ?? User::where('email', DemoAccounts::email('super_admin'))->first();
+        $teamId = 1;
+        $categories = PropertyCategory::whereIn('name', ['sales', 'lettings', 'hmo'])->pluck('id', 'name');
+        $neighborhoods = Neighborhood::pluck('id', 'name');
 
-        Property::query()->chunkById(10, function ($properties) use ($photos) {
-            static $offset = 0;
+        // Keep the original inventory in its original order, then append new listings.
+        $inventory = [
+            ['sales', self::SALES],
+            ['lettings', self::LETTINGS],
+            ['hmo', $this->sharedHousing()],
+            ['sales', self::MORE_SALES],
+            ['lettings', self::MORE_LETTINGS],
+        ];
 
-            foreach ($properties as $property) {
-                if ($property->getMedia('images')->isNotEmpty()) {
+        foreach ($inventory as [$category, $rows]) {
+            foreach ($rows as $i => [$title, $type, $district, $beds, $baths, $area, $currency, $price, $description]) {
+                $scene = $this->tourScene($type);
+                $details = [
+                    'description' => $description,
+                    'location' => 'المكلا - '.$district,
+                    'price' => $price,
+                    'currency' => $currency,
+                    'bedrooms' => $beds,
+                    'bathrooms' => $baths,
+                    'area_sqft' => $area,
+                    'year_built' => $type === 'Land' ? null : 2008 + ($i * 3) % 18,
+                    'postal_code' => '00967',
+                    'country' => 'Yemen',
+                    'latitude' => 14.5385 + ($i * 0.002),
+                    'longitude' => 49.1235 + ($i * 0.002),
+                    'neighborhood_id' => $neighborhoods->get($district),
+                    'agent_id' => $agent?->id,
+                ];
+
+                if ($type !== 'Land') {
+                    $details += [
+                        'energy_rating' => 'B',
+                        'energy_score' => 74 + $i % 7,
+                        'energy_rating_date' => today()->subMonth(),
+                    ];
+                }
+
+                $property = Property::withTrashed()->firstOrCreate([
+                    'title' => $title,
+                    'team_id' => $teamId,
+                    'property_category_id' => $categories->get($category),
+                ], $details + [
+                    'property_type' => $type,
+                    'user_id' => $agent?->id,
+                    'status' => $category === 'sales' ? Property::STATUS_FOR_SALE : Property::STATUS_FOR_RENT,
+                    'is_featured' => $category !== 'hmo' && $i % 3 === 0,
+                    'list_date' => today()->subDays($i * 3),
+                ]);
+
+                if ($property->trashed()) {
                     continue;
                 }
 
-                // Responsive-image generation (Property::images collection registers
-                // ->withResponsiveImages()) runs synchronously here (QUEUE_CONNECTION
-                // is sync on Railway), and intermittently threw
-                // Spatie\MediaLibrary\...\DiskCannotBeAccessed deep inside
-                // ResponsiveImageGenerator -- reproduced live: crashed every
-                // `migrate:fresh --seed` attempt at this exact call, aborting the
-                // seeder (and, under this script's `set -e`, the whole container
-                // boot) every time. Chaining ->withResponsiveImagesIf(false) directly
-                // on this addMedia() call does NOT work: FileAdder::processMediaItem()
-                // unconditionally calls checkGenerateResponsiveImages(), which
-                // re-derives the flag from the collection's own registered default
-                // and silently overrides any per-call override -- confirmed live,
-                // that approach still crashed identically. The only place that
-                // actually sticks is the collection registration itself, gated by
-                // this instance flag (see Property::$skipResponsiveImagesForSeeding).
-                $property->skipResponsiveImagesForSeeding = true;
-
-                // Deterministic window into the photo pool so re-seeding is stable.
-                $count = ($property->id % 2 === 0) ? 3 : 2;
-
-                for ($j = 0; $j < $count; $j++) {
-                    $photo = $photos[($offset + $j) % count($photos)];
-
-                    $property
-                        ->addMedia($photo)
-                        ->preservingOriginal()
-                        ->usingName($property->title)
-                        ->usingFileName("property-{$property->id}-".($j + 1).'.jpg')
-                        ->toMediaCollection('images');
+                foreach ($details as $key => $value) {
+                    if (blank($property->$key) && filled($value)) {
+                        $property->$key = $value;
+                    }
                 }
 
-                $offset += $count;
+                $localTour = "/tours/{$scene}.json";
+                $useOriginalTour = $category === 'sales' && $title === self::SALES[0][0];
+                if (blank($property->virtual_tour_url)
+                    || in_array($property->virtual_tour_url, self::LEGACY_TOURS, true)
+                    || ($useOriginalTour && $property->demoTourFile() === $localTour)) {
+                    $property->virtual_tour_url = $useOriginalTour ? self::SEAFRONT_TOUR_URL : $localTour;
+                    $property->virtual_tour_provider = $useOriginalTour ? 'kuula' : 'demo_360';
+                }
+
+                if ($property->isDirty()) {
+                    $property->save();
+                }
+
+                $this->attachGalleryPhotos($property, $scene, $i);
+                $this->seedAmenities($property, $scene);
+
+                if ($category === 'hmo') {
+                    for ($room = 1; $room <= $beds; $room++) {
+                        $property->rooms()->firstOrCreate(['room_number' => "غرفة {$room}"], [
+                            'size' => 25,
+                            'rent' => 40000 + $room * 5000,
+                            'is_available' => true,
+                        ]);
+                    }
+                }
             }
-        });
+        }
+    }
+
+    private function tourScene(string $type): string
+    {
+        return match ($type) {
+            'Villa', 'house' => 'villa',
+            'Commercial' => 'commercial',
+            'Land' => 'land',
+            default => 'residential',
+        };
+    }
+
+    private function attachGalleryPhotos(Property $property, string $scene, int $index): void
+    {
+        $photos = match ($scene) {
+            'villa' => ['prop-1.jpg', 'prop-2.jpg', 'prop-5.jpg', 'prop-10.jpg', 'prop-11.jpg', 'prop-14.jpg'],
+            'commercial', 'land' => ["{$scene}-1.jpg", "{$scene}-2.jpg", "{$scene}-3.jpg"],
+            default => ['prop-6.jpg', 'prop-8.jpg', 'prop-9.jpg', 'prop-13.jpg', 'prop-15.jpg', 'prop-16.jpg'],
+        };
+        $existing = $property->getMedia('images');
+        $added = $existing->count();
+
+        if ($added >= 3) {
+            return;
+        }
+
+        // Skip synchronous responsive-image generation for bundled demo photos.
+        $property->skipResponsiveImagesForSeeding = true;
+
+        foreach (array_keys($photos) as $i) {
+            $photo = $photos[($index + $i) % count($photos)];
+            $source = database_path('seeders/media/'.$photo);
+            $sourceHash = hash_file('sha256', $source);
+
+            if ($existing->contains(fn ($image) => $image->getCustomProperty('demo_source') === $photo
+                || (is_file($image->getPath()) && hash_file('sha256', $image->getPath()) === $sourceHash))) {
+                continue;
+            }
+
+            $property->addMedia($source)
+                ->preservingOriginal()
+                ->usingName($property->title)
+                ->usingFileName('demo-'.$photo)
+                ->withCustomProperties(['demo_source' => $photo])
+                ->toMediaCollection('images');
+
+            if (++$added >= 3) {
+                break;
+            }
+        }
+    }
+
+    private function seedAmenities(Property $property, string $scene): void
+    {
+        $features = match ($scene) {
+            'land' => ['شارع معبّد', 'حدود واضحة للقطعة', 'شبكات الخدمات قريبة'],
+            'commercial' => ['مدخل مستقل', 'عداد كهرباء مستقل', 'مواقف قريبة'],
+            'villa' => ['موقف سيارات خاص', 'خزان مياه مستقل', 'مساحة خارجية'],
+            default => ['تهوية طبيعية', 'خزان مياه', 'خدمات يومية قريبة'],
+        };
+
+        if ($property->features()->exists()) {
+            return;
+        }
+
+        foreach ($features as $feature) {
+            $property->features()->firstOrCreate(['feature_name' => $feature], ['team_id' => $property->team_id]);
+        }
     }
 
     /**
@@ -158,98 +229,29 @@ class PropertySeeder extends Seeder
         ['شقة عائلية — 3 غرف نوم', 'Apartment', 'خلف', 3, 2, 140, 'YER', 200000, 'شقة عائلية مشمسة: 3 غرف نوم، صالة، حمامان، ومطبخ مجهز جزئياً، في عمارة بها مصعد.'],
     ];
 
-    /**
-     * A rotating pool of distinct, publicly embeddable virtual-tour links,
-     * one per provider actually supported by TourViewer (see
-     * resources/views/components/tour-viewer.blade.php) -- previously every
-     * tour-enabled property shared the exact same single Kuula link, so the
-     * demo could never show what a Matterport or 360° iframe embed actually
-     * looked like.
-     */
-    private const VIRTUAL_TOURS = [
-        ['url' => 'https://kuula.co/share/collection/7l2nJ', 'provider' => 'kuula'],
-        ['url' => 'https://my.matterport.com/show/?m=zEWsxhZpGba', 'provider' => 'matterport'],
-        ['url' => 'https://kuula.co/share/7Jd0M', 'provider' => 'kuula'],
+    private const MORE_SALES = [
+        ['شقة ركنية بشرفة مطلّة', 'Apartment', 'فوه', 3, 2, 158, 'YER', 41500000, 'شقة ركنية في الطابق الثالث تطل على الشارع العام، تضم ثلاث غرف نوم وشرفة مظللة ومطبخاً مستقلاً وحمامين. المدخل مزود بمصعد، وتتوفر مواقف بجوار المبنى.'],
+        ['فيلا بحديقة داخلية ومجلس مستقل', 'Villa', 'بويش', 5, 5, 395, 'YER', 172000000, 'فيلا من طابقين تتوسطها حديقة داخلية وتضم مجلساً بمدخل مستقل وخمس غرف نوم. يحتوي الطابق العلوي على صالة عائلية، ويوجد موقف مغطى وخزان مياه مستقل.'],
+        ['أرض زاوية بالقرب من كورنيش المكلا', 'Land', 'حي السلام', 0, 0, 510, 'YER', 62000000, 'قطعة أرض زاوية مستوية بواجهة على شارعين معبّدين. تقع على مسافة مشي من الكورنيش، مع توفر شبكات الكهرباء والمياه على حدود القطعة.'],
+        ['معرض تجاري بواجهتين', 'Commercial', 'الشرج', 0, 2, 185, 'SAR', 545000, 'معرض أرضي بواجهتين زجاجيتين ومساحة داخلية مفتوحة. يضم مخزناً خلفياً ودورتي مياه ومدخلاً جانبياً للخدمة، وتتوفر مواقف للزوار على الشارع.'],
     ];
 
-    private function createArabicProperties($category, string $type): void
+    private const MORE_LETTINGS = [
+        ['شقة بإطلالة على الميناء — 3 غرف', 'Apartment', 'خلف', 3, 2, 142, 'YER', 260000, 'شقة للإيجار الشهري تطل صالتها على الميناء. تضم ثلاث غرف نوم وحمامين ومطبخاً مجهزاً بالخزائن، مع مصعد وخزان مشترك في المبنى.'],
+        ['بيت مستقل بفناء مظلّل', 'house', 'الديس', 4, 3, 235, 'YER', 310000, 'بيت عائلي بمدخل مستقل وفناء مظلل، يضم أربع غرف نوم وصالة معيشة وثلاث دورات مياه. يقع على شارع جانبي قريب من الأسواق والمدارس.'],
+        ['أرض تجارية قرب المدخل الغربي', 'Land', 'فوه', 0, 0, 660, 'YER', 290000, 'أرض تجارية للإيجار على شارع معبّد قرب المدخل الغربي للمكلا، بواجهة واسعة تسهّل دخول المركبات. شبكات الكهرباء والمياه قريبة من حدود القطعة.'],
+        ['مكتب مجهز قرب المصارف', 'Commercial', 'الشرج', 0, 2, 122, 'YER', 320000, 'مكتب للإيجار الشهري يضم صالة استقبال وغرفتي اجتماعات ومساحة للعمل المشترك. يقع قرب المصارف مع مدخل مستقل ومواقف متاحة للزوار.'],
+    ];
+
+    private function sharedHousing(): array
     {
-        $neighborhoods = Neighborhood::all()->keyBy('name');
-        $rows = $type === 'sales' ? self::SALES : self::LETTINGS;
+        $rows = [];
 
-        foreach ($rows as $i => [$title, $propertyType, $district, $bedrooms, $bathrooms, $area, $currency, $price, $description]) {
-            $neighborhood = $neighborhoods->get($district);
-            $tour = $i % 4 === 0 ? self::VIRTUAL_TOURS[intdiv($i, 4) % count(self::VIRTUAL_TOURS)] : null;
-
-            Property::create([
-                'title' => $title,
-                'description' => $description,
-                'location' => 'المكلا - '.$district,
-                'price' => $price,
-                'currency' => $currency,
-                'bedrooms' => $bedrooms,
-                'bathrooms' => $bathrooms,
-                'area_sqft' => $area,
-                'year_built' => $propertyType === 'Land' ? null : 2008 + ($i * 3) % 18,
-                'property_type' => $propertyType,
-                'status' => $type === 'sales' ? 'For Sale' : 'For Rent',
-                'is_featured' => $i % 3 === 0,
-                'list_date' => now()->subDays($i * 3),
-                'user_id' => $this->agentUserId,
-                'agent_id' => $this->agentUserId,
-                'team_id' => $this->teamId,
-                'property_category_id' => $category?->id,
-                'latitude' => 14.5385 + ($i * 0.002),
-                'longitude' => 49.1235 + ($i * 0.002),
-                'postal_code' => '00967',
-                'country' => 'Yemen',
-                'neighborhood_id' => $neighborhood?->id,
-                'virtual_tour_url' => $tour['url'] ?? null,
-                'virtual_tour_provider' => $tour['provider'] ?? null,
-                'live_tour_available' => $tour !== null,
-            ]);
+        for ($i = 1; $i <= 4; $i++) {
+            $rows[] = ["مجمع غرف مفروشة للطلاب والشباب {$i}", 'HMO', 'فوه', 6, 3, 250, 'YER', 90000 + $i * 15000,
+                'مجمع سكني بالقرب من كليات جامعة حضرموت يضم ست غرف مفروشة ومكيّفة وثلاثة حمامات مشتركة، مع مطبخ مجهز وإنترنت وخزان مياه.'];
         }
-    }
 
-    private function createHmoProperties($category, $count)
-    {
-        $faker = Faker::create();
-        $neighborhoods = Neighborhood::all();
-
-        for ($i = 0; $i < $count; $i++) {
-            $neighborhood = $neighborhoods->count() > 0 ? $neighborhoods->random() : null;
-            $property = Property::create([
-                'title' => 'مجمع غرف مفروشة للطلاب والشباب ' . ($i + 1),
-                'description' => 'مجمع غرف سكنية مجهزة بتكييف وخدمات مشتركة وانترنت مجاني بالقرب من كليات جامعة حضرموت.',
-                'location' => 'المكلا - فوه',
-                'price' => $faker->numberBetween(80000, 200000),
-                'currency' => 'YER',
-                'bedrooms' => 6,
-                'bathrooms' => 3,
-                'area_sqft' => 250,
-                'year_built' => 2022,
-                'property_type' => 'HMO',
-                'status' => 'For Rent',
-                'is_featured' => false,
-                'list_date' => now(),
-                'user_id' => $this->agentUserId,
-                'agent_id' => $this->agentUserId,
-                'team_id' => $this->teamId,
-                'property_category_id' => $category->id,
-                'latitude' => 14.5385,
-                'longitude' => 49.1235,
-                'country' => 'Yemen',
-                'neighborhood_id' => $neighborhood?->id,
-            ]);
-
-            for ($j = 0; $j < $property->bedrooms; $j++) {
-                $property->rooms()->create([
-                    'room_number' => 'غرفة ' . ($j + 1),
-                    'size' => 25,
-                    'rent' => $faker->numberBetween(40000, 80000),
-                    'is_available' => true,
-                ]);
-            }
-        }
+        return $rows;
     }
 }

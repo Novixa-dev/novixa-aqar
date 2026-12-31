@@ -1,7 +1,7 @@
 <div>
     <!-- Hero Banner -->
     <div class="bg-gradient-to-b from-[#F2ECE4] to-[#FAF8F5] dark:from-[#26201D] dark:via-[#1A1614] dark:to-[#141211] py-12 border-b border-[#EBE6DF] dark:border-[#332A26]">
-        <div class="container mx-auto px-4 lg:px-8 text-center max-w-4xl">
+        <div class="site-container text-center max-w-4xl">
             <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#26201D]/10 dark:bg-[#8C7869]/20 text-[#26201D] dark:text-[#E5DCD0] text-xs font-bold uppercase tracking-wider mb-4 border border-[#8C7869]/25">
                 {{ app()->getLocale() === 'ar' ? 'بوابة العقارات المتميزة في اليمن' : 'Premier Real Estate Portal in Yemen' }}
             </span>
@@ -15,7 +15,7 @@
     </div>
 
     <!-- Main Content & Filters -->
-    <div class="container mx-auto px-4 lg:px-8 py-10">
+    <div class="site-container py-10">
         <!-- Filter Panel -->
         <div class="mb-10 bg-white dark:bg-[#1E1916] backdrop-blur-xl p-6 rounded-3xl shadow-sm dark:shadow-xl border border-[#EBE6DF] dark:border-[#332A26]">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
@@ -139,7 +139,7 @@
         </div>
 
         <!-- Results Summary -->
-        <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+        <div id="property-results" class="flex scroll-mt-24 flex-wrap items-center justify-between gap-3 mb-6">
             <p class="text-sm text-gray-600 dark:text-gray-400">
                 <span class="font-bold text-gray-900 dark:text-white">{{ number_format($properties->total()) }}</span>
                 {{ app()->getLocale() === 'ar' ? 'عقار متاح' : 'properties available' }}
@@ -174,7 +174,7 @@
         <!-- Property Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
             @forelse($properties as $property)
-                <div class="property-card-hover bg-white dark:bg-[#1E1916] rounded-3xl shadow-sm border border-[#EBE6DF] dark:border-[#332A26] overflow-hidden flex flex-col justify-between group">
+                <div wire:key="property-card-{{ $property->id }}" class="property-card-hover bg-white dark:bg-[#1E1916] rounded-3xl shadow-sm border border-[#EBE6DF] dark:border-[#332A26] overflow-hidden flex flex-col justify-between group">
                     <div>
                         <!-- Property Image with Badges -->
                         <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#F2ECE4] dark:bg-[#2A231F]">
@@ -194,6 +194,8 @@
                                     </span>
                                 @endif
                             </div>
+
+                            <x-property-tour-link :property="$property" class="absolute top-3 end-3 z-10" />
 
                             <div class="absolute bottom-3 start-3 end-3 flex justify-between items-center z-10">
                                 <span class="bg-black/65 backdrop-blur-md text-white text-xs px-2.5 py-1 rounded-full font-medium">
@@ -243,11 +245,7 @@
 
                     <!-- Card Footer Action -->
                     <div class="p-5 pt-0">
-                        <a href="{{ route('property.detail', $property->id) }}"
-                           class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#26201D] hover:bg-[#3A302B] dark:bg-[#8C7869] dark:hover:bg-[#7A6759] text-white font-bold rounded-xl text-xs transition-all duration-200 shadow-sm hover:shadow">
-                            <span>{{ app()->getLocale() === 'ar' ? 'عرض التفاصيل والحجز' : 'View Details & Book' }}</span>
-                            <span class="{{ app()->getLocale() === 'ar' ? 'rotate-180' : '' }}" aria-hidden="true">&rarr;</span>
-                        </a>
+                        <x-property-details-link :property="$property" />
                     </div>
                 </div>
             @empty
@@ -269,9 +267,6 @@
             @endforelse
         </div>
 
-        <!-- Custom Pagination -->
-        <div class="mt-8">
-            {{ $properties->links() }}
-        </div>
+        {{ $properties->onEachSide(0)->links('livewire.pagination.properties') }}
     </div>
 </div>

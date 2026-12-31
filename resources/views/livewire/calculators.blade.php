@@ -1,4 +1,4 @@
-<div class="container mx-auto px-4 lg:px-8 py-12" x-data="{ calculatorType: 'mortgage' }">
+<div class="site-container py-12" x-data="{ calculatorType: 'mortgage' }">
     <!-- Header -->
     <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#8C7869]/10 text-[#8C7869] text-xs font-bold uppercase tracking-wider mb-4 border border-[#8C7869]/25">

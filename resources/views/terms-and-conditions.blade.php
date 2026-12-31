@@ -3,7 +3,7 @@
 @section('title', app()->getLocale() === 'ar' ? 'الشروط والأحكام | '.$brand->name('ar') : 'Terms and Conditions | '.$brand->name('en'))
 
 @section('content')
-<div class="container mx-auto px-4 lg:px-8 py-12">
+<div class="site-container py-12">
     <!-- Header -->
     <div class="text-center max-w-3xl mx-auto mb-16">
 

@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="h-full flex flex-col sm:justify-center items-center pt-3 sm:pt-0 my-8 bg-gray-100 dark:bg-gray-900">
+<div class="bg-gray-100 dark:bg-gray-900">
+    <div class="site-container h-full flex flex-col sm:justify-center items-center pt-3 sm:pt-0 my-8">
         <div class="w-full sm:max-w-md mb-4 px-6 py-4 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg">
             <h1 class="text-xl font-bold text-gray-900 dark:text-white mb-4">{{ app()->getLocale() === 'ar' ? 'استعادة كلمة المرور' : 'Reset your password' }}</h1>
 
@@ -35,5 +36,6 @@
             </form>
         </div>
     </div>
+</div>
 
 @endsection

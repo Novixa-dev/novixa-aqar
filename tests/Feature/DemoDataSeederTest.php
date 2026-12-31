@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Property;
 use App\Support\DemoAccounts;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -22,7 +23,33 @@ class DemoDataSeederTest extends TestCase
         $this->seed(\Database\Seeders\PropertySeeder::class);
         $this->seed(\Database\Seeders\LeadAndBuyerSeeder::class);
 
-        $this->assertGreaterThan(0, DB::table('properties')->count());
+        $properties = Property::with(['media', 'features', 'neighborhood'])->orderBy('id')->get();
+        $this->assertCount(36, $properties);
+        foreach ($properties as $property) {
+            $this->assertNotEmpty($property->description);
+            $this->assertNotNull($property->neighborhood);
+            $this->assertNotEmpty($property->features);
+            $this->assertCount(3, $property->getMedia('images'));
+            $this->assertTrue($property->hasVirtualTour());
+        }
+
+        $this->seed(\Database\Seeders\PropertySeeder::class);
+        $this->assertSame(36, Property::count());
+        $this->get(route('property.detail', $properties->first()->id))
+            ->assertOk()
+            ->assertSee('id="virtual-tour-section"', false)
+            ->assertSee('src="https://kuula.co/share/collection/7l2nJ"', false)
+            ->assertSee('data-kuula-fullscreen', false)
+            ->assertDontSee('data-kuula-controls', false)
+            ->assertDontSee('data-kuula-mouse-toggle', false);
+        $this->get(route('property.detail', $properties[1]->id))
+            ->assertOk()
+            ->assertSee('data-src="/tours/villa.json"', false);
+        $this->get(route('property.list', ['page' => 2]))
+            ->assertOk()
+            ->assertSee('aria-current="page"', false)
+            ->assertSee('wire:key="property-card-'.$properties[23]->id.'"', false)
+            ->assertDontSee('wire:key="property-card-'.$properties[35]->id.'"', false);
         $this->assertGreaterThan(0, DB::table('neighborhoods')->count());
         $this->assertGreaterThan(0, DB::table('leads')->count());
         $this->assertGreaterThan(0, DB::table('buyers')->count());

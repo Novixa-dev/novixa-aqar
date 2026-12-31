@@ -154,6 +154,7 @@ class Property extends Model implements HasMedia
         'is_featured' => 'boolean',
         'live_tour_available' => 'boolean',
         'insurance_expiry_date' => 'date',
+        'energy_rating_date' => 'date',
         'latitude' => 'float',
         'longitude' => 'float',
         'walkability_updated_at' => 'datetime',
@@ -733,20 +734,28 @@ class Property extends Model implements HasMedia
      */
     public function hasVirtualTour()
     {
-        return $this->generateEmbedCode($this->virtual_tour_url) !== null;
+        return $this->demoTourFile() !== null || $this->getVirtualTourEmbed() !== null;
     }
 
-    /**
-     * True if this property has ANY of the three independent VR/3D
-     * mechanisms the detail page can render: an embeddable virtual-tour
-     * URL, a standalone 3D model file (model_3d_url, <x-model-3d-viewer>),
-     * or a 3D model uploaded through the media library ('3d_models'
-     * collection, rendered via <model-viewer>). Each renders differently
-     * and none of this unifies their markup — this exists purely so the
-     * detail page can show one consistent "this property has a VR/3D
-     * experience" badge/button without each call site re-deriving the
-     * same three-way OR condition.
-     */
+    public const DEMO_TOUR_FILES = [
+        '/tours/residential.json',
+        '/tours/villa.json',
+        '/tours/commercial.json',
+        '/tours/land.json',
+    ];
+
+    public function demoTourFile(): ?string
+    {
+        $path = $this->virtual_tour_url;
+
+        if ($this->virtual_tour_provider !== 'demo_360'
+            || ! in_array($path, self::DEMO_TOUR_FILES, true)) {
+            return null;
+        }
+
+        return is_file(public_path(ltrim($path, '/'))) ? $path : null;
+    }
+
     public function hasVirtualExperience(): bool
     {
         return $this->hasVirtualTour()
@@ -793,7 +802,9 @@ class Property extends Model implements HasMedia
 
         $escapedUrl = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
 
-        return '<iframe width="100%" height="480" src="'.$escapedUrl.'" frameborder="0" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer" allow="xr-spatial-tracking" allowfullscreen></iframe>';
+        $title = htmlspecialchars(__('Virtual Tour'), ENT_QUOTES, 'UTF-8');
+
+        return '<iframe title="'.$title.'" loading="lazy" width="100%" height="480" src="'.$escapedUrl.'" frameborder="0" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="no-referrer" allow="xr-spatial-tracking" allowfullscreen></iframe>';
     }
 
     /**

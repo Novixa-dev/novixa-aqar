@@ -1,4 +1,4 @@
-<div id="map" style="height: 400px;"></div>
+<div id="map" class="relative isolate z-0 h-80 sm:h-[400px]"></div>
 
 @php
     $isAr = app()->getLocale() === 'ar';

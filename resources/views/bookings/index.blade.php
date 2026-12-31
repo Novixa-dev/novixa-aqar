@@ -3,7 +3,7 @@
 @section('title', 'Bookings List')
 
 @section('content')
-<div class="container">
+<div class="site-container">
     <h1>Bookings</h1>
     <a href="{{ route('bookings.create') }}" class="btn btn-primary mb-3">Create New Booking</a>
     <a href="{{ route('home') }}" class="btn btn-secondary mb-3">Back to Dashboard</a>

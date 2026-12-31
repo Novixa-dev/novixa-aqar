@@ -106,7 +106,7 @@ class DemoWorkflowSeeder extends Seeder
         // real, active workflow rather than a uniform blank column.
         Property::orderBy('id')->take(2)->update(['moderation_status' => 'approved']);
         Property::orderBy('id')->skip(2)->take(2)->update(['moderation_status' => 'pending']);
-        Property::orderBy('id')->skip(4)->take(1)->update(['moderation_status' => 'rejected', 'moderation_notes' => 'الصور المرفقة غير واضحة، يرجى إعادة رفع صور أحدث للعقار قبل النشر.']);
+        Property::orderBy('id')->skip(5)->take(1)->update(['moderation_status' => 'rejected', 'moderation_notes' => 'الصور المرفقة غير واضحة، يرجى إعادة رفع صور أحدث للعقار قبل النشر.']);
         Property::whereNull('moderation_status')->update(['moderation_status' => 'approved', 'moderated_at' => now()->subDays(5)]);
 
         // --- Transactions, for the just-sold properties above. Without

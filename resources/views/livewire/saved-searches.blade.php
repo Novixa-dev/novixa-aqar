@@ -1,5 +1,5 @@
 <div class="bg-white dark:bg-gray-900 py-8">
-    <div class="container mx-auto px-4">
+    <div class="site-container">
         <div class="max-w-4xl mx-auto">
             <div class="mb-8">
                 <h1 class="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-2">

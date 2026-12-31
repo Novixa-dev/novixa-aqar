@@ -1,4 +1,4 @@
-<div class="max-w-2xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
+<div class="site-container max-w-2xl bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
     <div class="mb-6">
         <h2 class="text-2xl font-bold text-gray-900 dark:text-white">{{ app()->getLocale() === 'ar' ? 'حجز موعد لمعاينة العقار' : 'Book a Property Viewing' }}</h2>
         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ app()->getLocale() === 'ar' ? 'اختر التاريخ والوقت المناسبين لمعاينة هذا العقار.' : 'Select your preferred date and time to view this property.' }}</p>

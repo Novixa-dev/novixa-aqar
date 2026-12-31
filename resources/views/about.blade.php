@@ -15,7 +15,7 @@
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(140,120,105,0.25),transparent_70%)]"></div>
         </div>
 
-        <div class="relative z-10 container mx-auto px-4 lg:px-8 text-center max-w-4xl">
+        <div class="relative z-10 site-container text-center max-w-4xl">
             <!-- Main Headline -->
             <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-tight tracking-tight mb-6">
                 {{ $brand->name() }}
@@ -42,8 +42,8 @@
     </div>
 
     <!-- Stats Bar (Numbers of Trust) -->
-    <div class="relative z-20 container mx-auto px-4 lg:px-8 -mt-10 mb-16">
-        <div class="max-w-5xl mx-auto bg-white dark:bg-[#1C1816] rounded-3xl p-6 sm:p-8 shadow-xl border border-stone-200/80 dark:border-stone-800">
+    <div class="relative z-20 site-container -mt-10 mb-16">
+        <div class="bg-white dark:bg-[#1C1816] rounded-3xl p-6 sm:p-8 shadow-xl border border-stone-200/80 dark:border-stone-800">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-stone-200 dark:divide-stone-800 text-center">
                 <!-- Stat 1 -->
                 <div class="pt-4 sm:pt-0 sm:px-6 flex flex-col items-center">
@@ -94,8 +94,8 @@
     </div>
 
     <!-- Vision & Mission Showcase -->
-    <div class="container mx-auto px-4 lg:px-8 py-8 mb-16">
-        <div class="max-w-6xl mx-auto bg-white dark:bg-[#1C1816] rounded-3xl p-8 lg:p-14 shadow-sm border border-stone-200/80 dark:border-stone-800">
+    <div class="site-container py-8 mb-16">
+        <div class="bg-white dark:bg-[#1C1816] rounded-3xl p-8 lg:p-14 shadow-sm border border-stone-200/80 dark:border-stone-800">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <!-- Text Column (7 cols) -->
                 <div class="lg:col-span-7">
@@ -171,8 +171,8 @@
     </div>
 
     <!-- Core Commitments & Values Section -->
-    <div class="container mx-auto px-4 lg:px-8 mb-20">
-        <div class="max-w-6xl mx-auto">
+    <div class="site-container mb-20">
+        <div>
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <h2 class="text-2xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight mb-3">
                     {{ app()->getLocale() === 'ar' ? 'قيمنا الجوهرية والالتزام' : 'Our Core Commitments' }}
@@ -247,8 +247,8 @@
     </div>
 
     <!-- Geographic Coverage & Regional Branches -->
-    <section class="container mx-auto px-4 lg:px-8 mb-20">
-        <div class="max-w-6xl mx-auto">
+    <section class="site-container mb-20">
+        <div>
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <h2 class="text-2xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight mb-3">
                     {{ app()->getLocale() === 'ar' ? 'تغطيتنا وفروعنا في اليمن' : 'Our Branches & Nationwide Coverage' }}
@@ -351,8 +351,8 @@
     </section>
 
     <!-- Bottom CTA Banner -->
-    <div class="container mx-auto px-4 lg:px-8 mb-16">
-        <div class="max-w-6xl mx-auto rounded-3xl bg-gradient-to-br from-[#1C1816] via-[#26201D] to-[#1C1816] text-white p-8 sm:p-12 border border-white/10 shadow-2xl relative overflow-hidden">
+    <div class="site-container mb-16">
+        <div class="rounded-3xl bg-gradient-to-br from-[#1C1816] via-[#26201D] to-[#1C1816] text-white p-8 sm:p-12 border border-white/10 shadow-2xl relative overflow-hidden">
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(140,120,105,0.3),transparent_70%)]"></div>
             
             <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-start">

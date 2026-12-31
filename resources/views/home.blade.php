@@ -6,10 +6,6 @@
     <script type="application/ld+json">{!! $brand->homepageJsonLd() !!}</script>
 @endpush
 
-@section('styles')
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
-@endsection
-
 @section('content')
 @php($isAr = app()->getLocale() === 'ar')
 
@@ -36,12 +32,7 @@
     </div>
 
     <!-- Main Hero Center Content -->
-    <div class="relative z-10 container mx-auto px-4 lg:px-8 py-6 text-center max-w-4xl my-auto">
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-stone-200 text-xs font-semibold tracking-wider mb-6 border border-white/15 backdrop-blur-md">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-            {{ $isAr ? 'الجيل القادم من المنصات العقارية في اليمن' : 'Next Generation Real Estate Platform in Yemen' }}
-        </span>
-
+    <div class="relative z-10 site-container py-6 text-center max-w-4xl my-auto">
         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-[1.08] tracking-tight mb-5">
             {{ $isAr ? 'نصنع الفخامة' : 'Crafting Luxury' }}<br>
             <span class="text-stone-200 font-extrabold text-3xl sm:text-5xl lg:text-6xl block mt-2">
@@ -129,7 +120,7 @@
 
 <!-- Bottom Statistics Dark Bar (demo2 architectural strip) -->
 <div class="relative z-20 w-full bg-[#1C1816] border-y border-white/10 py-8 sm:py-10 shadow-2xl">
-    <div class="container mx-auto px-4 lg:px-8">
+    <div class="site-container">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center divide-x divide-white/10 rtl:divide-x-reverse">
             <div class="flex items-center justify-center gap-3 p-2">
                 <div class="text-2xl sm:text-4xl font-black text-white font-mono">350+</div>
@@ -174,12 +165,11 @@
     </div>
 </div>
 
-<div class="container mx-auto px-4 lg:px-8 py-14">
+<div class="site-container py-14">
     <!-- Section 2: Featured Properties ("استثمر في التميز") -->
     <section id="featured-projects" class="mb-20">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-[#8C7869] block mb-1.5">{{ $isAr ? 'مختاراتنا الحصرية' : 'CURATED SELECTION' }}</span>
                 <h2 class="text-3xl sm:text-4xl font-black text-[#26201D] dark:text-white tracking-tight">
                     {{ $isAr ? 'استثمر في التميز' : 'Invest in Excellence' }}
                 </h2>
@@ -215,14 +205,13 @@
                                 </span>
                             @endif
                         </div>
-                        <div class="absolute top-4 end-4 z-10">
-                            <span class="px-3 py-1 bg-white/90 dark:bg-black/70 backdrop-blur-md text-[#26201D] dark:text-white text-[11px] font-bold rounded-full shadow-xs">
-                                {{ $property->translated_type }}
-                            </span>
-                        </div>
-                        <div class="absolute bottom-3.5 start-4 end-4 flex justify-between items-center z-10">
+                        <x-property-tour-link :property="$property" class="absolute top-4 end-4 z-10" />
+                        <div class="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex flex-wrap items-center justify-between gap-2">
                             <span class="bg-black/65 backdrop-blur-md text-amber-300 text-xs px-3 py-1 rounded-full font-semibold">
                                 <svg class="w-3.5 h-3.5 inline-block align-[-2px]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0zM19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg> {{ Str::limit($property->location, 22) }}
+                            </span>
+                            <span class="rounded-full bg-black/65 px-3 py-1 text-xs font-bold text-white backdrop-blur-md">
+                                {{ $property->translated_type }}
                             </span>
                         </div>
                     </div>
@@ -258,11 +247,7 @@
                                 </div>
                             </div>
 
-                            <a href="{{ route('property.detail', $property->id) }}"
-                               class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#8C7869] hover:bg-[#7A6759] text-white rounded-xl font-bold text-xs shadow-md hover:shadow-[#8C7869]/25 transition-all">
-                                <span>{{ $isAr ? 'عرض التفاصيل والحجز' : 'View Details & Book' }}</span>
-                                <span class="{{ $isAr ? 'rotate-180' : '' }}" aria-hidden="true">&rarr;</span>
-                            </a>
+                            <x-property-details-link :property="$property" />
                         </div>
                     </div>
                 </div>
@@ -321,7 +306,6 @@
     <section class="mb-20">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-[#8C7869] block mb-2">{{ $isAr ? 'لماذا نحن؟' : 'WHY CHOOSE US' }}</span>
                 <h2 class="text-3xl sm:text-4xl font-black text-[#26201D] dark:text-white leading-tight mb-4">
                     {{ __('Why Choose :brand?', ['brand' => $brand->name()]) }}
                 </h2>
@@ -403,7 +387,6 @@
             </div>
 
             <div class="order-1 lg:order-2">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#8C7869] block mb-2">{{ $isAr ? 'قصتنا ورؤيتنا' : 'OUR STORY' }}</span>
                 <h2 class="text-3xl sm:text-4xl font-black text-[#26201D] dark:text-white leading-tight mb-4">
                     {{ $isAr ? $brand->name('ar').'.. أكثر من مجرد عقار' : $brand->name('en').'.. More Than Real Estate' }}
                 </h2>
@@ -441,7 +424,6 @@
     <!-- Section 6: Interactive Property Map -->
     <section class="mb-20">
         <div class="text-center max-w-2xl mx-auto mb-8">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#8C7869] block mb-1.5">{{ $isAr ? 'استكشاف جغرافي' : 'GEOGRAPHIC EXPLORER' }}</span>
             <h2 class="text-2xl sm:text-3xl font-black text-[#26201D] dark:text-white mb-2">{{ __('Interactive Property Map') }}</h2>
             <p class="text-[#6B5D54] dark:text-[#B5A599] text-sm sm:text-base">{{ __('Explore listings geographically across cities and neighborhoods') }}</p>
         </div>
@@ -475,7 +457,6 @@
     <!-- Section 8: Client Testimonials ("يقولون عن تجربتهم" from demo2) -->
     <section class="mb-20">
         <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#8C7869] block mb-1.5">{{ $isAr ? 'شهادات نعتز بها' : 'CLIENT TESTIMONIALS' }}</span>
             <h2 class="text-3xl sm:text-4xl font-black text-[#26201D] dark:text-white mb-2">
                 {{ $isAr ? 'يقولون عن تجربتهم' : 'What Our Clients Say' }}
             </h2>
@@ -539,7 +520,6 @@
     <section class="mb-12" aria-labelledby="news-heading">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
             <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-[#8C7869] block mb-1.5">{{ $isAr ? 'رؤى السوق' : 'MARKET INSIGHTS' }}</span>
                 <h2 id="news-heading" class="text-2xl sm:text-3xl font-black text-[#26201D] dark:text-white mb-2">{{ $isAr ? 'أحدث الأخبار والأدلة العقارية' : 'Latest news and guides' }}</h2>
                 <p class="text-[#6B5D54] dark:text-[#B5A599] text-sm sm:text-base">{{ $isAr ? 'نصائح السوق والتملك والإيجار' : 'Market insight, buying and renting advice' }}</p>
             </div>

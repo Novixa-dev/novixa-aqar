@@ -15,7 +15,7 @@
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(140,120,105,0.25),transparent_70%)]"></div>
         </div>
 
-        <div class="relative z-10 container mx-auto px-4 lg:px-8 text-center max-w-4xl">
+        <div class="relative z-10 site-container text-center max-w-4xl">
             <!-- Main Headline -->
             <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-tight tracking-tight mb-6">
                 {{ app()->getLocale() === 'ar' ? 'منظومة خدمات عقارية متكاملة' : __('Our Real Estate Services') }}
@@ -42,8 +42,8 @@
     </div>
 
     <!-- 2. Trust Pillars Bar (Overlapping Hero) -->
-    <div class="relative z-20 container mx-auto px-4 lg:px-8 -mt-10 mb-20">
-        <div class="max-w-6xl mx-auto bg-white dark:bg-[#1C1816] rounded-3xl shadow-xl border border-stone-200/80 dark:border-stone-800 p-6 lg:p-8">
+    <div class="relative z-20 site-container -mt-10 mb-20">
+        <div class="bg-white dark:bg-[#1C1816] rounded-3xl shadow-xl border border-stone-200/80 dark:border-stone-800 p-6 lg:p-8">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-stone-100 dark:divide-stone-800">
                 <!-- Pillar 1 -->
                 <div class="flex items-center gap-4 pt-4 md:pt-0">
@@ -117,8 +117,8 @@
     </div>
 
     <!-- 3. Core Services Grid (The 6 Main Services) -->
-    <section class="container mx-auto px-4 lg:px-8 mb-24">
-        <div class="max-w-6xl mx-auto">
+    <section class="site-container mb-24">
+        <div>
             <!-- Section Header (NO PILL TAG) -->
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <h2 class="text-3xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight mb-4">
@@ -369,8 +369,8 @@
     </section>
 
     <!-- 4. Specialized Section: Expatriates & Overseas Investors -->
-    <section class="container mx-auto px-4 lg:px-8 mb-24">
-        <div class="max-w-6xl mx-auto bg-gradient-to-br from-[#1C1816] via-[#26201D] to-[#1C1816] rounded-3xl p-8 sm:p-12 lg:p-16 text-white border border-[#8C7869]/30 relative overflow-hidden shadow-2xl">
+    <section class="site-container mb-24">
+        <div class="bg-gradient-to-br from-[#1C1816] via-[#26201D] to-[#1C1816] rounded-3xl p-8 sm:p-12 lg:p-16 text-white border border-[#8C7869]/30 relative overflow-hidden shadow-2xl">
             <!-- Background Watermark / Accent Glow -->
             <div class="absolute -end-24 -bottom-24 w-96 h-96 rounded-full bg-[#8C7869]/20 blur-3xl pointer-events-none"></div>
 
@@ -456,8 +456,8 @@
     </section>
 
     <!-- 5. Process Section: 4 Simple Steps to Get Service -->
-    <section class="container mx-auto px-4 lg:px-8 mb-24">
-        <div class="max-w-6xl mx-auto">
+    <section class="site-container mb-24">
+        <div>
             <!-- Section Header (NO PILL TAG) -->
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <h2 class="text-3xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight mb-4">
@@ -533,7 +533,7 @@
     </section>
 
     <!-- 6. FAQ Section (Accordion) -->
-    <section class="container mx-auto px-4 lg:px-8 mb-24">
+    <section class="site-container mb-24">
         <div class="max-w-4xl mx-auto">
             <!-- Section Header (NO PILL TAG) -->
             <div class="text-center max-w-2xl mx-auto mb-12">
@@ -619,8 +619,8 @@
     </section>
 
     <!-- 7. Call To Action (Bottom Luxury Banner) -->
-    <div class="container mx-auto px-4 lg:px-8 mb-20">
-        <div class="max-w-6xl mx-auto bg-gradient-to-r from-[#1C1816] via-[#26201D] to-[#1C1816] rounded-3xl p-10 sm:p-14 text-center text-white border border-[#8C7869]/30 shadow-2xl relative overflow-hidden">
+    <div class="site-container mb-20">
+        <div class="bg-gradient-to-r from-[#1C1816] via-[#26201D] to-[#1C1816] rounded-3xl p-10 sm:p-14 text-center text-white border border-[#8C7869]/30 shadow-2xl relative overflow-hidden">
             <div class="relative z-10 max-w-3xl mx-auto">
                 <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4 tracking-tight">
                     {{ app()->getLocale() === 'ar' ? 'جاهز للبدء في خطوتك العقارية القادمة؟' : 'Ready to Take Your Next Real Estate Step?' }}

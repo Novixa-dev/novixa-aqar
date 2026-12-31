@@ -37,7 +37,9 @@ class VirtualTourTest extends TestCase
 
         $component = Livewire::test(PropertyDetail::class, ['propertyId' => $property->id]);
 
-        $component->assertSee('toggleVirtualTour', false);
+        $component->assertSee('id="virtual-tour-section"', false)
+            ->assertSee('src="https://my.matterport.com/show/?m=example123"', false)
+            ->assertDontSee('wire:click="toggleVirtualTour"', false);
     }
 
     public function test_property_detail_hides_virtual_tour_when_not_available()
@@ -50,7 +52,7 @@ class VirtualTourTest extends TestCase
 
         $component = Livewire::test(PropertyDetail::class, ['propertyId' => $property->id]);
 
-        $component->assertDontSee('toggleVirtualTour', false);
+        $component->assertDontSee('id="virtual-tour-section"', false);
     }
 
     public function test_toggle_virtual_tour_display()
@@ -73,7 +75,7 @@ class VirtualTourTest extends TestCase
         $this->assertFalse($component->get('showVirtualTour'));
     }
 
-    public function test_schedule_live_tour_button_visible_when_available()
+    public function test_live_tour_is_not_advertised_on_the_virtual_tour_viewer()
     {
         $property = Property::factory()->create([
             'virtual_tour_url' => 'https://my.matterport.com/show/?m=example123',
@@ -83,7 +85,8 @@ class VirtualTourTest extends TestCase
 
         $component = Livewire::test(PropertyDetail::class, ['propertyId' => $property->id]);
 
-        $component->assertSee('openScheduleLiveTourModal', false);
+        $component->assertSee('id="virtual-tour-section"', false)
+            ->assertDontSee('wire:click="openScheduleLiveTourModal"', false);
     }
 
     public function test_schedule_live_tour_button_hidden_when_not_available()

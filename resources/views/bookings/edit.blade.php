@@ -3,7 +3,7 @@
 @section('title', 'Edit Booking')
 
 @section('content')
-<div class="container">
+<div class="site-container">
     <h1>Edit Booking</h1>
     <form action="{{ route('bookings.update', $booking->id) }}" method="POST">
         @csrf
