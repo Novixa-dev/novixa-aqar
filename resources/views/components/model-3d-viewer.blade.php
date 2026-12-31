@@ -9,7 +9,7 @@
                     <svg class="w-5 h-5 inline-block me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
                     </svg>
-                    {{ app()->getLocale() === 'ar' ? 'عرض النموذج ثلاثي الأبعاد' : '3D Model View' }}
+                    {{ app()->getLocale() === 'ar' ? 'نموذج العقار ثلاثي الأبعاد' : '3D Property Model' }}
                 </h3>
                 <div class="flex items-center gap-2">
                     <button onclick="resetModel3DCamera()"
